@@ -30,6 +30,27 @@ export function avg(arr: number[]): number {
   return v.reduce((a, b) => a + b, 0) / v.length;
 }
 
+export interface Delta {
+  pct: number;
+  favorable: boolean;
+  label: string;
+}
+
+export function pctDelta(current: number, previous: number, favorable: boolean, label = "vs yesterday"): Delta | null {
+  if (!previous) return null;
+  return { pct: ((current - previous) / previous) * 100, favorable, label };
+}
+
+// Compares the average of the most recent 7 values against the 7 before
+// them, so a stat can show "+4% vs last week" once enough history is loaded.
+export function weekOverWeekDelta(values: number[], favorable: boolean): Delta | null {
+  const clean = values.filter((v) => v != null && !isNaN(v));
+  if (clean.length < 14) return null;
+  const last7 = avg(clean.slice(-7));
+  const prev7 = avg(clean.slice(-14, -7));
+  return pctDelta(last7, prev7, favorable, "vs last week");
+}
+
 export function getDays(range: number, end?: string): string[] {
   const days: string[] = [];
   const e = end ? new Date(end) : new Date();

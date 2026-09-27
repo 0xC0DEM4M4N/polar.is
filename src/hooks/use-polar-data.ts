@@ -51,13 +51,14 @@ export function usePolarData(enabled: boolean) {
       ]);
 
       setData({
-        sleep: results[0].status === "fulfilled" ? results[0].value : null,
-        recharge: results[1].status === "fulfilled" ? results[1].value : null,
-        activity: results[2].status === "fulfilled" ? results[2].value : null,
-        activitySamples: results[3].status === "fulfilled" ? results[3].value : null,
-        heartRate: results[4].status === "fulfilled" ? results[4].value : null,
-        exercises: results[5].status === "fulfilled" ? results[5].value : null,
-        cardioLoad: results[6].status === "fulfilled" ? results[6].value : null,
+        sleep: results[0].status === "fulfilled" ? (results[0].value as SleepData) : null,
+        recharge: results[1].status === "fulfilled" ? (results[1].value as RechargeData) : null,
+        activity: results[2].status === "fulfilled" ? (results[2].value as ActivityData) : null,
+        activitySamples:
+          results[3].status === "fulfilled" ? (results[3].value as ActivitySamplesData) : null,
+        heartRate: results[4].status === "fulfilled" ? (results[4].value as HeartRateData) : null,
+        exercises: results[5].status === "fulfilled" ? (results[5].value as ExerciseData[]) : null,
+        cardioLoad: results[6].status === "fulfilled" ? (results[6].value as CardioLoadData) : null,
         loading: false,
         error: null,
       });

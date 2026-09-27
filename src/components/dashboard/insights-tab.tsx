@@ -5,20 +5,21 @@ import { StatCard } from "@/components/ui/stat-card";
 import { Gauge } from "@/components/ui/gauge";
 import { LineChart } from "@/components/charts/line-chart";
 import { BarChart } from "@/components/charts/bar-chart";
-import { extractSleep, extractRecharge, extractActivity, getSleepDuration, getSleepScore, getHRV, getSteps } from "@/lib/data-extractors";
+import { extractSleep, extractRecharge, extractActivity, getSleepDuration, getSleepScore, getRHR, getHRV, getSteps, getCardioLoadScore } from "@/lib/data-extractors";
 import { generateDemoSleep, generateDemoRecharge, generateDemoActivity } from "@/lib/demo-data";
 import { getDays } from "@/lib/formatters";
-import type { SleepData, RechargeData, ActivityData } from "@/types/polar";
+import type { SleepData, RechargeData, ActivityData, CardioLoadData } from "@/types/polar";
 
 interface InsightsTabProps {
   sleep: SleepData | null;
   recharge: RechargeData | null;
   activity: ActivityData | null;
+  cardioLoad: CardioLoadData | null;
   range: number;
   isDemo: boolean;
 }
 
-export function InsightsTab({ sleep, recharge, activity, range, isDemo }: InsightsTabProps) {
+export function InsightsTab({ sleep, recharge, activity, cardioLoad, range, isDemo }: InsightsTabProps) {
   const days = getDays(range);
 
   const sleepList = useMemo(() => {
@@ -48,7 +49,7 @@ export function InsightsTab({ sleep, recharge, activity, range, isDemo }: Insigh
   const hrvAvg = hrvTrend.length ? hrvTrend.reduce((a, b) => a + b, 0) / hrvTrend.length : 0;
   const hrvRatio = hrvAvg > 0 ? Math.min(100, (hrv / hrvAvg) * 100) : 50;
   const rhrRatio = rhr > 0 ? Math.max(0, Math.min(100, 100 - (rhr - 50) * 2)) : 50;
-  const loadScore = 70; // simplified
+  const loadScore = getCardioLoadScore(cardioLoad) ?? 70;
   const readiness = Math.round(sleepScore * 0.4 + hrvRatio * 0.3 + loadScore * 0.2 + rhrRatio * 0.1);
 
   const labels = days.map((d) => new Date(d).toLocaleDateString(undefined, { weekday: "short" }));
@@ -129,8 +130,4 @@ export function InsightsTab({ sleep, recharge, activity, range, isDemo }: Insigh
       </div>
     </div>
   );
-}
-
-function getRHR(night: ReturnType<typeof extractRecharge>[number]): number {
-  return night?.resting_heart_rate ?? night?.rhr ?? night?.["resting-heart-rate"] ?? 0;
 }

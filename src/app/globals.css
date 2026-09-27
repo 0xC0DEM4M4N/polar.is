@@ -66,6 +66,80 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
+/* ── Motion system ──────────────────────────────────────────────────────
+   Two easing curves stand in for spring "damping" on the web:
+   --ease-smooth ≈ critically damped (damping 1.0) — settles, no overshoot,
+   the default for menus/modals/tabs. --ease-bounce ≈ under-damped
+   (damping ~0.8) — reserve for momentum-driven moments only (a flick, a
+   snap-open), never for a plain fade. */
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+}
+
+/* Feedback on press, not on release — instant, and reversible mid-press.
+   Covers color/background/border too so this can replace Tailwind's
+   transition-colors/transition-all wherever it's used (an unlayered class
+   here always outranks a Tailwind utility of equal specificity, so mixing
+   the two on one element would silently drop whichever came second). */
+.press {
+  transition: transform var(--duration-fast) ease-out,
+    color var(--duration-base) var(--ease-smooth),
+    background-color var(--duration-base) var(--ease-smooth),
+    border-color var(--duration-base) var(--ease-smooth),
+    filter var(--duration-base) var(--ease-smooth);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* A surface "materializing" in place (dropdown, modal, popover): grows from
+   its trigger and settles, rather than a flat opacity fade. Defaults to a
+   top-right anchor (a menu under its trigger); override per element with
+   an inline style={{ transformOrigin: ... }} (e.g. "center" for a modal). */
+@keyframes materialize-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes materialize-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.96); }
+}
+.materialize-enter {
+  animation: materialize-in var(--duration-base) var(--ease-smooth);
+  transform-origin: top right; /* override per element with inline transformOrigin */
+}
+.materialize-exit {
+  animation: materialize-out var(--duration-fast) var(--ease-smooth) forwards;
+  transform-origin: top right;
+}
+
+/* Reduced motion: keep the feedback, drop the movement */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; opacity: 1; }
+  .materialize-enter, .materialize-exit {
+    animation-duration: var(--duration-fast);
+  }
+  .materialize-enter { animation-name: fade-only-in; }
+  .materialize-exit { animation-name: fade-only-out; }
+  .press:active { transform: none; }
+  * { scroll-behavior: auto !important; }
+}
+@keyframes fade-only-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-only-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Reduced transparency: make translucent chrome solid instead of blurred */
+@media (prefers-reduced-transparency: reduce) {
+  .translucent {
+    background: var(--surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -167,7 +241,9 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color var(--duration-base) var(--ease-smooth),
+    color var(--duration-base) var(--ease-smooth),
+    transform var(--duration-fast) ease-out;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-dim);
@@ -176,16 +252,20 @@ body {
   border-color: var(--border-hover);
   color: var(--text);
 }
+.theme-btn:active {
+  transform: scale(0.93);
+}
 
 /* Card hover */
 .card-hover {
-  transition: border-color 0.2s, background 0.3s;
+  transition: border-color var(--duration-base) var(--ease-smooth), background 0.3s;
 }
 .card-hover:hover {
   border-color: var(--border-hover) !important;
 }
 
-/* Pill active */
+/* Pill active — the underline/tab selection uses this same easing so
+   switching feels like one continuous move, not a hard cut */
 .pill-active {
   background: #5DCAA5 !important;
   color: #0c0c14 !important;
@@ -195,6 +275,60 @@ html.light .pill-active {
   background: #5DCAA5 !important;
   color: #0c0c14 !important;
   border-color: #5DCAA5 !important;
+}
+.pill,
+.pill-active {
+  transition: background var(--duration-base) var(--ease-smooth),
+    color var(--duration-base) var(--ease-smooth),
+    border-color var(--duration-base) var(--ease-smooth),
+    transform var(--duration-fast) ease-out;
+}
+.pill:active,
+.pill-active:active {
+  transform: scale(0.96);
+}
+
+/* Tab bar: fade the edges where it overflows, so a swipeable strip on a
+   phone signals "more tabs this way" instead of clipping abruptly */
+.tab-scroll {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 16px,
+    black calc(100% - 16px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 16px,
+    black calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+/* Active tab indicator — slides between tabs rather than popping, so the
+   selection reads as one continuous element moving, not two independent
+   color changes (spatial consistency) */
+.tab-indicator {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: #5DCAA5;
+  border-radius: 2px;
+  transition: left var(--duration-base) var(--ease-smooth),
+    width var(--duration-base) var(--ease-smooth);
+}
+
+/* Display type: negative tracking as size grows, tightened leading —
+   Playfair headings shouldn't use one fixed letter-spacing at every size */
+.font-serif {
+  letter-spacing: -0.01em;
+}
+h1.font-serif,
+.text-display {
+  letter-spacing: -0.02em;
+  line-height: 1.08;
 }
 
 /* Date input */

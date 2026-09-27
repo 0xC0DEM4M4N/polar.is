@@ -7,7 +7,7 @@ import { LineChart } from "@/components/charts/line-chart";
 import { BarChart } from "@/components/charts/bar-chart";
 import { extractSleep, extractActivity, getSleepDuration, getSteps } from "@/lib/data-extractors";
 import { generateDemoSleep, generateDemoActivity, generateDemoHRDay } from "@/lib/demo-data";
-import { fmtHours, decToHHMM } from "@/lib/formatters";
+import { fmtHours, decToHHMM, pctDelta } from "@/lib/formatters";
 import type { SleepData, ActivityData, HeartRateData } from "@/types/polar";
 
 interface TodayTabProps {
@@ -66,6 +66,20 @@ export function TodayTab({ sleep, activity, heartRate, isDemo }: TodayTabProps) 
   const allActs = extractActivity(actList, [todayDate]);
   const act = allActs[0];
   const totalSteps = act ? getSteps(act) : 0;
+
+  const yesterdayDate = useMemo(() => {
+    const d = new Date(todayDate + "T12:00:00");
+    d.setDate(d.getDate() - 1);
+    return d.toISOString().split("T")[0];
+  }, [todayDate]);
+
+  const yesterdayNight = extractSleep(sleepList, [yesterdayDate])[0];
+  const yesterdaySleepHours = yesterdayNight ? getSleepDuration(yesterdayNight) : 0;
+  const yesterdayAct = extractActivity(actList, [yesterdayDate])[0];
+  const yesterdaySteps = yesterdayAct ? getSteps(yesterdayAct) : 0;
+
+  const stepsDelta = totalSteps ? pctDelta(totalSteps, yesterdaySteps, true) : null;
+  const sleepDelta = sleepHours ? pctDelta(sleepHours, yesterdaySleepHours, true) : null;
 
   // Build hourly data
   const hours = Array.from({ length: 24 }, (_, i) => `${i.toString().padStart(2, "0")}:00`);
@@ -148,9 +162,9 @@ export function TodayTab({ sleep, activity, heartRate, isDemo }: TodayTabProps) 
 
       {/* Stats Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-4">
-        <StatCard label="Steps" value={totalSteps ? totalSteps.toLocaleString() : "—"} />
+        <StatCard label="Steps" value={totalSteps ? totalSteps.toLocaleString() : "—"} delta={stepsDelta} />
         <StatCard label="Avg HR" value={avgHR || "—"} unit="bpm" color="#e8304a" />
-        <StatCard label="Last Night" value={sleepHours ? fmtHours(sleepHours) : "—"} color="#a78bfa" />
+        <StatCard label="Last Night" value={sleepHours ? fmtHours(sleepHours) : "—"} color="#a78bfa" delta={sleepDelta} />
         <StatCard label="Active" value={totalSteps ? Math.round(totalSteps * 0.008) : "—"} unit="min" color="#EF9F27" />
       </div>
 

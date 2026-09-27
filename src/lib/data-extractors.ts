@@ -6,6 +6,7 @@ import type {
   SleepNight,
   RechargeNight,
   ActivityDay,
+  CardioLoadData,
 } from "@/types/polar";
 import { getDays, avg } from "@/lib/formatters";
 
@@ -84,6 +85,14 @@ export function getCalories(day: ActivityDay): number {
 
 export function getActiveMinutes(day: ActivityDay): number {
   return day.active_minutes ?? day.active_time ?? 0;
+}
+
+// Polar's cardio load is already a 0-100 style score; clamp defensively in
+// case the raw value comes back out of range or missing.
+export function getCardioLoadScore(data: CardioLoadData | null): number | null {
+  if (!data) return null;
+  const load = data.cardio_load ?? data.load;
+  return load != null ? Math.max(0, Math.min(100, load)) : null;
 }
 
 export { getDays, avg };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { useTranslations } from "next-intl";
 import { AuthProvider, useAuth } from "@/components/providers/auth-provider";
 import { DashboardHeader } from "@/components/dashboard/header";
@@ -34,8 +34,20 @@ function DashboardContent() {
   const [range, setRange] = useState(14);
   const t = useTranslations("dashboard");
 
+  // Slide the active-tab indicator between positions instead of popping it
+  // between tabs — one continuous element moving, not two color swaps.
+  const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const el = tabRefs.current[activeTab];
+    if (el) {
+      setIndicator({ left: el.offsetLeft, width: el.offsetWidth });
+    }
+  }, [activeTab]);
+
   const showDashboard = isLoggedIn || isDemo;
-  const { sleep, recharge, activity, heartRate, loading: dataLoading, refresh } = usePolarData(showDashboard && !isDemo);
+  const { sleep, recharge, activity, heartRate, exercises, cardioLoad, loading: dataLoading, refresh } = usePolarData(showDashboard && !isDemo);
 
   if (isLoading) {
     return (
@@ -66,7 +78,7 @@ function DashboardContent() {
                   <button
                     key={r}
                     onClick={() => setRange(r)}
-                    className={`pill px-3.5 py-1.5 rounded-full text-xs transition-all cursor-pointer ${range === r ? "pill-active font-medium" : ""}`}
+                    className={`pill px-3.5 py-1.5 rounded-full text-xs cursor-pointer ${range === r ? "pill-active font-medium" : ""}`}
                     style={
                       range === r
                         ? {}
@@ -80,29 +92,33 @@ function DashboardContent() {
             </div>
             <button
               onClick={refresh}
-              className="text-[10px] rounded-md px-2.5 py-1 transition-all cursor-pointer"
+              className="press text-[10px] rounded-md px-2.5 py-1 cursor-pointer"
               style={{ color: "var(--text-muted)", border: "1px solid var(--border)", background: "transparent" }}
             >
               {t("refresh")}
             </button>
           </div>
 
-          {/* Tabs */}
-          <div className="flex gap-1 mb-6 overflow-x-auto" style={{ borderBottom: "1px solid var(--border)" }}>
+          {/* Tabs — the underline slides between tabs; the strip fades at
+              its edges on a phone so a swipeable overflow is discoverable */}
+          <div className="tab-scroll relative flex gap-1 mb-6 overflow-x-auto" style={{ borderBottom: "1px solid var(--border)" }}>
             {tabs.map((tab) => (
               <button
                 key={tab}
+                ref={(el) => { tabRefs.current[tab] = el; }}
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-2.5 text-[13px] bg-transparent border-b-2 cursor-pointer transition-all whitespace-nowrap ${
-                  activeTab === tab
-                    ? "border-mint text-mint"
-                    : "border-transparent"
-                }`}
-                style={activeTab === tab ? {} : { color: "var(--text-muted)" }}
+                className={`press px-4 py-2.5 text-[13px] bg-transparent border-b-2 border-transparent cursor-pointer whitespace-nowrap ${activeTab === tab ? "text-mint" : ""}`}
+                style={{ color: activeTab === tab ? undefined : "var(--text-muted)" }}
               >
                 {t(`tabs.${tab}`)}
               </button>
             ))}
+            {indicator && (
+              <span
+                className="tab-indicator"
+                style={{ left: indicator.left, width: indicator.width }}
+              />
+            )}
           </div>
 
           {/* Tab Content */}
@@ -111,6 +127,7 @@ function DashboardContent() {
               sleep={sleep}
               recharge={recharge}
               activity={activity}
+              exercises={exercises}
               range={range}
               isDemo={isDemo}
             />
@@ -134,6 +151,7 @@ function DashboardContent() {
               sleep={sleep}
               recharge={recharge}
               activity={activity}
+              cardioLoad={cardioLoad}
               range={range}
               isDemo={isDemo}
             />

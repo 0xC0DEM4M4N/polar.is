@@ -6,7 +6,7 @@ import { StatCard } from "@/components/ui/stat-card";
 import { BarChart } from "@/components/charts/bar-chart";
 import { extractActivity, getSteps, getCalories, getActiveMinutes } from "@/lib/data-extractors";
 import { generateDemoActivity } from "@/lib/demo-data";
-import { getDays } from "@/lib/formatters";
+import { getDays, weekOverWeekDelta } from "@/lib/formatters";
 import type { ActivityData } from "@/types/polar";
 
 interface ActivityTabProps {
@@ -38,10 +38,10 @@ export function ActivityTab({ activity, range, isDemo }: ActivityTabProps) {
   return (
     <div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
-        <StatCard label={t("stats.avgSteps")} value={avgSteps ? avgSteps.toLocaleString() : "—"} color="#378ADD" />
-        <StatCard label={t("stats.avgKcal")} value={avgCals ? avgCals.toLocaleString() : "—"} color="#EF9F27" />
+        <StatCard label={t("stats.avgSteps")} value={avgSteps ? avgSteps.toLocaleString() : "—"} color="#378ADD" delta={weekOverWeekDelta(stepsList, true)} />
+        <StatCard label={t("stats.avgKcal")} value={avgCals ? avgCals.toLocaleString() : "—"} color="#EF9F27" delta={weekOverWeekDelta(calsList, true)} />
         <StatCard label={t("stats.goalDays")} value={goalDays || "—"} color="#5DCAA5" />
-        <StatCard label={t("stats.avgActive")} value={avgActive || "—"} unit="min" color="#a78bfa" />
+        <StatCard label={t("stats.avgActive")} value={avgActive || "—"} unit="min" color="#a78bfa" delta={weekOverWeekDelta(activeList, true)} />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
         <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>

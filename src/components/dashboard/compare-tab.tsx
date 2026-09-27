@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
-import { extractSleep, extractRecharge, extractActivity, getSleepDuration, getSleepScore, getHRV, getSteps, getCalories, getActiveMinutes } from "@/lib/data-extractors";
+import { extractSleep, extractRecharge, extractActivity, getSleepDuration, getSleepScore, getRHR, getHRV, getSteps, getCalories, getActiveMinutes } from "@/lib/data-extractors";
 import { generateDemoSleep, generateDemoRecharge, generateDemoActivity } from "@/lib/demo-data";
-import { getDays, avg } from "@/lib/formatters";
+import { getDays, avg, pctDelta } from "@/lib/formatters";
 import type { SleepData, RechargeData, ActivityData } from "@/types/polar";
 
 interface CompareTabProps {
@@ -85,21 +85,31 @@ export function CompareTab({ sleep, recharge, activity, range, isDemo }: Compare
               </div>
               <div className="space-y-1.5">
                 {[
-                  { label: "7d avg", val: a7 },
-                  { label: "14d avg", val: a14 },
-                  { label: "28d avg", val: a28 },
-                  { label: "All time", val: aAll },
-                ].map((row) => (
-                  <div key={row.label}>
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span style={{ color: "var(--text-muted)" }}>{row.label}</span>
-                      <span style={{ color: "var(--text-dim)" }}>{m.key === "sleepHours" ? row.val.toFixed(1) : Math.round(row.val).toLocaleString()}</span>
+                  { label: "7d avg", val: a7, showDelta: true },
+                  { label: "14d avg", val: a14, showDelta: true },
+                  { label: "28d avg", val: a28, showDelta: true },
+                  { label: "All time", val: aAll, showDelta: false },
+                ].map((row) => {
+                  const delta = row.showDelta ? pctDelta(row.val, aAll, m.higher) : null;
+                  return (
+                    <div key={row.label}>
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span style={{ color: "var(--text-muted)" }}>{row.label}</span>
+                        <span className="flex items-center gap-1.5">
+                          <span style={{ color: "var(--text-dim)" }}>{m.key === "sleepHours" ? row.val.toFixed(1) : Math.round(row.val).toLocaleString()}</span>
+                          {delta && Math.abs(delta.pct) >= 1 && (
+                            <span style={{ color: delta.pct > 0 === delta.favorable ? "#5DCAA5" : "#e8304a" }}>
+                              {delta.pct > 0 ? "↑" : "↓"} {Math.abs(delta.pct).toFixed(0)}%
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                      <div className="h-1.5 rounded-full mt-1" style={{ background: "var(--surface-light)" }}>
+                        <div className="h-1.5 rounded-full" style={{ width: `${Math.min(100, (row.val / maxVal) * 100)}%`, background: "var(--text-muted)", opacity: 0.5 }} />
+                      </div>
                     </div>
-                    <div className="h-1.5 rounded-full mt-1" style={{ background: "var(--surface-light)" }}>
-                      <div className="h-1.5 rounded-full" style={{ width: `${Math.min(100, (row.val / maxVal) * 100)}%`, background: "var(--text-muted)", opacity: 0.5 }} />
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           );
@@ -134,8 +144,4 @@ function computePeriodAvg(
     hrv: Math.round(avgFn(r.map((d) => getHRV(d)))),
     recharge: Math.round(avgFn(r.map((d) => d.nightly_recharge_score ?? d.recharge_score ?? 0))),
   };
-}
-
-function getRHR(night: ReturnType<typeof extractRecharge>[number]): number {
-  return night?.resting_heart_rate ?? night?.rhr ?? night?.["resting-heart-rate"] ?? 0;
 }
