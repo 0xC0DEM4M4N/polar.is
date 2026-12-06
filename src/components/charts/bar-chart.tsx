@@ -21,7 +21,8 @@ interface BarChartProps {
   datasets: Array<{
     label: string;
     data: (number | null)[];
-    backgroundColor: string;
+    // One colour for every bar, or one per bar (e.g. to highlight the current week).
+    backgroundColor: string | string[];
     borderColor?: string;
     borderWidth?: number;
     borderRadius?: number;

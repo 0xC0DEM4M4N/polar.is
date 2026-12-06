@@ -59,6 +59,12 @@ export async function POST(request: Request) {
         await kv.delete(`consent:${session.user}`);
         await kv.delete(`exercises-cache:${session.user}`);
         await kv.delete(`profile:${session.user}`);
+        await kv.delete(`goals:${session.user}`);
+        await kv.delete(`mindful:${session.user}`);
+        await kv.delete(`nights:${session.user}`);
+        const link = await kv.get(`ingest-of:${session.user}`);
+        if (link) await kv.delete(`ingest:${(JSON.parse(link) as { hash: string }).hash}`);
+        await kv.delete(`ingest-of:${session.user}`);
         await deleteByPrefix(kv, `weight:${session.user}:`);
         await deleteByPrefix(kv, `exercise-detail:${session.user}:`);
       }

@@ -4,7 +4,7 @@ A Next.js dashboard for Polar (polar.com) fitness data, deployed to Cloudflare W
 
 ## Prerequisites
 
-- Node.js 20.3+ (wrangler is pinned to `4.80.0`, the last line supporting Node 20 — upgrade to Node 22+ and unpin wrangler if you want the latest version)
+- Node.js 22.12+ (required by current wrangler; Next.js 16 itself needs 20.9+)
 - A [Polar](https://www.polar.com/accesslink-api/) AccessLink API application (for `POLAR_CLIENT_ID` / `POLAR_CLIENT_SECRET`)
 - [Wrangler](https://developers.cloudflare.com/workers/wrangler/) (installed as a dev dependency) if you want to deploy or run against real KV
 
@@ -72,11 +72,12 @@ Cloudflare project configuration (KV binding, assets, compatibility flags, vars)
 
 ### Custom domain
 
-This Worker is currently only reachable at its `*.workers.dev` URL. To keep a stable domain (and avoid updating the Polar OAuth redirect URI every time you redeploy):
+The Worker is served at `polaris.hannahredmond.co.uk` (the `[[routes]]` block in `wrangler.toml`; Cloudflare creates the DNS record and certificate on deploy). `REDIRECT_URI` in `wrangler.toml` and the redirect URL registered at admin.polaraccesslink.com must both use that host.
 
-1. In the Cloudflare dashboard: **Workers & Pages → polaris-next → Settings → Domains & Routes**, add a custom domain.
-2. Uncomment and fill in the `[[routes]]` block in `wrangler.toml` to match.
-3. Update `REDIRECT_URI` in `wrangler.toml` (and in the Polar developer portal) to use that domain.
+### Next.js 16 notes
+
+- `src/middleware.ts` is deliberately **not** renamed to `proxy.ts`: Next 16's `proxy` always runs on Node.js, which the OpenNext Cloudflare adapter only supports experimentally. `middleware.ts` keeps running on the Edge runtime (Next prints a deprecation warning; that's expected).
+- `next.config.ts` only calls `initOpenNextCloudflareForDev()` under `next dev`, so production builds don't need a Cloudflare login.
 
 ### Migration note
 

@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { ArrowRight, Footprints, HeartPulse, Medal, Moon, Flame } from "lucide-react";
 import { NoDataBanner } from "@/components/ui/no-data-banner";
 import { RecentWorkouts } from "@/components/workouts/recent-workouts";
+import { GoalCard } from "@/components/goals/goal-card";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useWeeklyDigest } from "@/components/dashboard/weekly-digest";
 import { getSection, sectionHref, type SectionId } from "@/components/dashboard/nav-config";
@@ -161,6 +162,8 @@ export function OverviewTab({ sleep, recharge, activity, cardioLoad, range, rang
           <Vital label={t("vitals.rhr")} value={rhr || "—"} unit="bpm" color={METRIC_COLORS.heartRate} delta={weekOverWeekDelta(rhrTrend, false)} trend={rhrTrend} />
         </ul>
       </section>
+
+      <GoalCard />
 
       {/* A way into each metric page — moved above the week/highlights story
           so the per-metric trend strips are visible without scrolling on a

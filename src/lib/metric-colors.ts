@@ -11,6 +11,7 @@ export const METRIC_COLORS = {
   recovery: "#12B3A0",
   activity: "#FF7A1A",
   body: "#0EA5E9",
+  mind: "#C026D3",
 } as const;
 
 /** The polar.is signature colour, for actions and highlights (never a metric). */

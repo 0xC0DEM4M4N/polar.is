@@ -6,6 +6,8 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
 import { useDashboard } from "@/components/dashboard/dashboard-context";
 import { SportIcon } from "@/components/workouts/sport-icon";
+import { PrBadge } from "@/components/workouts/session-records";
+import { prBadges, type PrBadge as PrBadgeT } from "@/lib/records";
 import { useFactText } from "@/components/workouts/use-fact-text";
 import { compareWithHistory, headlineFact } from "@/lib/workout-analysis";
 import {
@@ -29,7 +31,8 @@ const card = { background: "var(--surface)", border: "1px solid var(--border)" }
 export function ActivitiesList() {
   const t = useTranslations("activities");
   const format = useFormatter();
-  const { workouts, isDemo } = useDashboard();
+  const { workouts, isDemo, summaries } = useDashboard();
+  const badges = useMemo(() => prBadges(workouts, summaries), [workouts, summaries]);
   const [family, setFamily] = useState<SportFamily | "all">("all");
   const [shown, setShown] = useState(PAGE);
 
@@ -109,7 +112,7 @@ export function ActivitiesList() {
             <ul className="grid gap-2.5 list-none p-0 m-0">
               {m.items.map((w) => (
                 <li key={w.id}>
-                  <ActivityRow w={w} all={workouts} />
+                  <ActivityRow w={w} all={workouts} badges={badges.get(w.id) ?? []} />
                 </li>
               ))}
             </ul>
@@ -145,7 +148,7 @@ function Total({ label, value, unit }: { label: string; value: string; unit?: st
   );
 }
 
-function ActivityRow({ w, all }: { w: Workout; all: Workout[] }) {
+function ActivityRow({ w, all, badges }: { w: Workout; all: Workout[]; badges: PrBadgeT[] }) {
   const t = useTranslations("activities");
   const format = useFormatter();
   const factText = useFactText();
@@ -185,14 +188,19 @@ function ActivityRow({ w, all }: { w: Workout; all: Workout[] }) {
             </span>
           ))}
         </span>
+        <span className="flex gap-1.5 flex-wrap">
+        {badges.slice(0, 2).map((b) => (
+          <PrBadge key={b.metres} rank={b.rank} metres={b.metres} />
+        ))}
         {headline && (
           <span
-            className="justify-self-start text-[12px] font-bold px-2.5 py-0.5 rounded-full"
+            className="text-[12px] font-bold px-2.5 py-0.5 rounded-full"
             style={{ background: "var(--surface-light)", color: headline.tone === "good" ? "var(--good-text)" : "var(--text-dim)" }}
           >
             {factText(headline, label)}
           </span>
         )}
+        </span>
       </span>
       <ChevronRight size={18} aria-hidden="true" style={{ color: "var(--text-muted)" }} />
     </Link>

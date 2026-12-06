@@ -10,5 +10,9 @@ const nextConfig: NextConfig = {
 
 export default withNextIntl(nextConfig);
 
-// Enables local Cloudflare bindings (KV, etc.) when running `next dev`.
-initOpenNextCloudflareForDev();
+// Enables local Cloudflare bindings (KV, Workers AI) for `next dev` only.
+// It talks to your Cloudflare account to emulate remote bindings like AI,
+// so running it during `next build` would make every build need a login.
+if (process.env.NODE_ENV === "development") {
+  initOpenNextCloudflareForDev();
+}

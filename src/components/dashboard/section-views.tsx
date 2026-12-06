@@ -15,6 +15,11 @@ import { CompareTab } from "@/components/dashboard/compare-tab";
 import { BodyTab } from "@/components/dashboard/body-tab";
 import { SettingsSection } from "@/components/dashboard/settings-panel";
 import { ActivitiesList } from "@/components/workouts/activities-list";
+import { FitnessPage } from "@/components/analysis/fitness-page";
+import { HrvPage } from "@/components/analysis/hrv-page";
+import { RelaxPage } from "@/components/relax/relax-page";
+import { RecordsPage } from "@/components/analysis/records-page";
+import { RecapPage } from "@/components/analysis/recap-page";
 
 type Ctx = ReturnType<typeof useDashboard> & { goTo: (id: SectionId) => void };
 
@@ -71,6 +76,11 @@ const SECTION_VIEWS: Record<SectionId, (ctx: Ctx) => ReactNode> = {
       isDemo={c.isDemo}
     />
   ),
+  fitness: () => <FitnessPage />,
+  hrv: () => <HrvPage />,
+  relax: () => <RelaxPage />,
+  records: () => <RecordsPage />,
+  recap: () => <RecapPage />,
   settings: () => <SettingsSection />,
 };
 

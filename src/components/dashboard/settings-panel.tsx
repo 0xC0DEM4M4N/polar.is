@@ -3,6 +3,7 @@
 import { useState, useEffect, useId } from "react";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/providers/auth-provider";
+import { GoalForm } from "@/components/goals/goal-form";
 
 const card = { background: "var(--surface)", border: "1px solid var(--border)" };
 const field = { background: "var(--surface-light)", border: "1px solid var(--border)", color: "var(--text)" };
@@ -15,16 +16,20 @@ export function SettingsSection() {
 
   if (!isLoggedIn) {
     return (
-      <div className="rounded-2xl p-8 max-w-[680px]" style={card}>
-        <p className="text-sm m-0" style={{ color: "var(--text-dim)" }}>
-          {isDemo ? t("demoUnavailable") : t("signInRequired")}
-        </p>
+      <div className="grid gap-5 max-w-[680px]">
+        {isDemo && <GoalForm />}
+        <div className="rounded-2xl p-8" style={card}>
+          <p className="text-sm m-0" style={{ color: "var(--text-dim)" }}>
+            {isDemo ? t("demoUnavailable") : t("signInRequired")}
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="grid gap-5 max-w-[680px]">
+      <GoalForm />
       <ProfileForm />
       <AccountCard />
     </div>

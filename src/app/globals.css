@@ -282,47 +282,54 @@ body {
   margin-right: 6px;
 }
 
-/* Sport loader — the limb <g> groups rotate around their shoulder/hip anchor
-   (matching that path's own start coordinate in the shared 64x64 viewBox),
-   front/back pairs run in opposite phase so it reads as a stride, not a
-   twitch. Reduced-motion users get a plain fade instead of the swing. */
-@keyframes sportLoaderSwingA {
-  0%, 100% { transform: rotate(16deg); }
-  50% { transform: rotate(-16deg); }
+/* Line loader (sport-loader.tsx): each icon draws on over the first half
+   of the cycle, holds, then wipes away from its start. Paths use
+   pathLength="1", so a dash of 1 covers any shape. */
+.line-loader { --loader-cycle: 2.4s; overflow: visible; }
+.line-loader .ll-draw {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: llDraw var(--loader-cycle) cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
-@keyframes sportLoaderSwingB {
-  0%, 100% { transform: rotate(-16deg); }
-  50% { transform: rotate(16deg); }
+.line-loader .ll-ring { transform: rotate(-90deg); transform-origin: 12px 13.5px; }
+.line-loader .ll-track { opacity: 0.22; }
+.line-loader .ll-pop, .line-loader .ll-pop-early {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: llPop var(--loader-cycle) ease-out forwards;
 }
-@keyframes sportLoaderBob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
+.line-loader .ll-pop-early { animation-name: llPopEarly; }
+.line-loader .ll-hand {
+  transform-origin: 12px 13.5px;
+  animation: llHand var(--loader-cycle) cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
-@keyframes sportLoaderSpin {
-  to { transform: rotate(360deg); }
+@keyframes llDraw {
+  0% { stroke-dashoffset: 1; }
+  50%, 68% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
 }
-@keyframes sportLoaderPedal {
-  0%, 100% { transform: rotate(20deg); }
-  50% { transform: rotate(-20deg); }
+@keyframes llPop {
+  0%, 42% { opacity: 0; transform: scale(0.4); }
+  52%, 72% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(0.8); }
 }
-
-.sport-loader-torso { animation: sportLoaderBob 1.1s ease-in-out infinite; }
-.sport-loader-arm-front, .sport-loader-leg-front {
-  animation: sportLoaderSwingA 0.7s ease-in-out infinite;
+@keyframes llPopEarly {
+  0% { opacity: 0; transform: scale(0.4); }
+  10%, 72% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(0.8); }
 }
-.sport-loader-arm-back, .sport-loader-leg-back {
-  animation: sportLoaderSwingB 0.7s ease-in-out infinite;
+@keyframes llHand {
+  0% { transform: rotate(0deg); }
+  50%, 68% { transform: rotate(360deg); }
+  100% { transform: rotate(360deg); }
 }
-.sport-loader-wheel { animation: sportLoaderSpin 1.4s linear infinite; }
-.sport-loader-pedal { animation: sportLoaderPedal 0.7s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sport-loader-torso,
-  .sport-loader-arm-front, .sport-loader-leg-front,
-  .sport-loader-arm-back, .sport-loader-leg-back,
-  .sport-loader-wheel, .sport-loader-pedal {
-    animation: pulse 1.6s ease-in-out infinite;
-  }
+  .line-loader .ll-draw { stroke-dashoffset: 0; animation: none; }
+  .line-loader .ll-pop, .line-loader .ll-pop-early { opacity: 1; animation: none; transform: none; }
+  .line-loader .ll-hand { animation: none; }
+  .line-loader { animation: pulse 1.6s ease-in-out infinite; }
 }
 
 /* Theme button */

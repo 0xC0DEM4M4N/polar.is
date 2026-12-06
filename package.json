@@ -15,24 +15,27 @@
     "chart.js": "^4.5.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.16.0",
-    "next": "^15.5.18",
-    "next-intl": "^4.12.0",
+    "next": "^16.5.0",
+    "next-intl": "^4.16.3",
     "next-themes": "^0.4.6",
-    "react": "^18.3.1",
+    "react": "^19.3.1",
     "react-chartjs-2": "^5.3.1",
-    "react-dom": "^18.3.1",
+    "react-dom": "^19.3.1",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.20.6",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-    "@types/react": "^18.3.28",
-    "@types/react-dom": "^18.3.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9",
-    "eslint-config-next": "^15.5.18",
+    "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "wrangler": "^4.80.0"
+    "wrangler": "^4.171.0"
+  },
+  "volta": {
+    "node": "22.23.5"
   }
 }

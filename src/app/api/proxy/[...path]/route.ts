@@ -1,5 +1,8 @@
 import { getKV } from "@/lib/kv";
 import { applyRoutePrivacy } from "@/lib/route-privacy";
+import { normalizeWorkoutDetail } from "@/lib/workouts";
+import { summarizeDetail, type SessionSummary } from "@/lib/session-summary";
+import { mergeRecharge, mergeSleep, type NightHistory } from "@/lib/night-history";
 
 const POLAR_BASE = "https://www.polaraccesslink.com";
 
@@ -232,10 +235,13 @@ async function handleExerciseDetail(session: { token: string; userId: string | n
   const kv = session.userId ? getKV() : null;
   const cacheKey = `exercise-detail:${session.userId}:${id}`;
   if (kv) {
-    const cached = await kv.get(cacheKey);
+    // The local-dev stand-in implements this too; the cast just picks the real signature.
+    const { value: cached, metadata } = await (kv as KVNamespace).getWithMetadata<SessionSummary>(cacheKey);
     if (cached) {
       // Idempotent: copies cached before privacy zones existed get trimmed now.
       const safe = applyRoutePrivacy(JSON.parse(cached) as Record<string, unknown>);
+      // Copies cached before summaries existed get one now.
+      if (!metadata || metadata.v !== 1) await storeDetail(kv, cacheKey, safe);
       return Response.json(safe, { status: 200 });
     }
   }
@@ -251,9 +257,36 @@ async function handleExerciseDetail(session: { token: string; userId: string | n
   }
   // Privacy zone first, so the start and finish of the route are never stored.
   const safe = applyRoutePrivacy((await res.json()) as Record<string, unknown>);
-  const text = JSON.stringify(safe);
-  if (kv) await kv.put(cacheKey, text, { expirationTtl: 31536000 });
-  return new Response(text, { status: 200, headers: { "Content-Type": "application/json" } });
+  if (kv) await storeDetail(kv, cacheKey, safe);
+  return Response.json(safe, { status: 200 });
+}
+
+// The full detail as the value, and its small summary (best efforts, zone
+// split, route fingerprint) as metadata, so one KV list call returns every
+// session's summary without loading any samples.
+async function storeDetail(kv: ReturnType<typeof getKV>, key: string, raw: Record<string, unknown>) {
+  const detail = normalizeWorkoutDetail(raw);
+  const metadata = detail ? summarizeDetail(detail) : undefined;
+  await kv.put(key, JSON.stringify(raw), { expirationTtl: 31536000, metadata });
+}
+
+// Every stored session's summary, keyed by exercise id.
+async function handleExerciseSummaries(session: { token: string; userId: string | null }) {
+  if (!session.userId) return Response.json({}, { status: 200 });
+  const kv = getKV();
+  const prefix = `exercise-detail:${session.userId}:`;
+  const out: Record<string, SessionSummary> = {};
+  let cursor: string | undefined;
+  do {
+    const page = (await kv.list<SessionSummary>({ prefix, cursor })) as {
+      keys: { name: string; metadata?: SessionSummary }[];
+      list_complete: boolean;
+      cursor?: string;
+    };
+    for (const k of page.keys) if (k.metadata?.v === 1) out[k.name.slice(prefix.length)] = k.metadata;
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return Response.json(out, { status: 200 });
 }
 
 export async function GET(request: Request) {
@@ -318,6 +351,9 @@ async function handleProxy(request: Request) {
   if (path === "/api/exercises" && request.method === "GET") {
     return handleExercises(session);
   }
+  if (path === "/api/exercise-summaries" && request.method === "GET") {
+    return handleExerciseSummaries(session);
+  }
   const detailMatch = /^\/api\/exercises\/([^/]+)$/.exec(path);
   if (detailMatch && request.method === "GET") {
     return handleExerciseDetail(session, detailMatch[1]);
@@ -362,6 +398,9 @@ async function handleProxy(request: Request) {
       token,
       body
     );
+    if (session.userId && request.method === "GET" && (path === "/api/sleep" || path === "/api/nightly-recharge")) {
+      await saveNights(session.userId, path, data);
+    }
     return Response.json(data, {
       status: 200,
       headers: {
@@ -385,5 +424,20 @@ async function handleProxy(request: Request) {
         headers: { "Content-Type": "application/json" },
       }
     );
+  }
+}
+
+/** Keep each night's HRV and sleep figures beyond Polar's ~28-day window. */
+async function saveNights(userId: string, path: string, data: unknown) {
+  try {
+    const kv = getKV();
+    const key = `nights:${userId}`;
+    const json = await kv.get(key);
+    const h: NightHistory = json ? JSON.parse(json) : {};
+    const next = path === "/api/sleep" ? mergeSleep(h, data) : mergeRecharge(h, data);
+    const out = JSON.stringify(next);
+    if (out !== json) await kv.put(key, out);
+  } catch {
+    /* history is a nice-to-have; never fail the request over it */
   }
 }

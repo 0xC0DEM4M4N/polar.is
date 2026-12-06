@@ -16,6 +16,7 @@ export function getKV() {
   // This lets the frontend render without crashing when KV isn't available
   return {
     get: async () => null,
+    getWithMetadata: async <M,>() => ({ value: null as string | null, metadata: null as M | null, cacheStatus: null }),
     put: async () => {},
     delete: async () => {},
     list: async () => ({ keys: [], list_complete: true, cacheStatus: null }),

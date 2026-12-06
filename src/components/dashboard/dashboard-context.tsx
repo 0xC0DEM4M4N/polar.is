@@ -7,6 +7,10 @@ import { getAvailableDateBounds } from "@/lib/data-extractors";
 import { daysBetween } from "@/lib/formatters";
 import { normalizeWorkouts, type Workout } from "@/lib/workouts";
 import { generateDemoWorkoutsRaw } from "@/lib/demo-workouts";
+import { useSessionSummaries, type SummaryState } from "@/hooks/use-session-summaries";
+import { useMindful } from "@/hooks/use-mindful";
+import { useNightHistory } from "@/hooks/use-night-history";
+import type { NightHistory } from "@/lib/night-history";
 
 type PolarData = ReturnType<typeof usePolarData>;
 
@@ -16,6 +20,14 @@ interface DashboardContextValue extends PolarData {
   showDashboard: boolean;
   /** Polar training sessions, normalised and newest first (demo sessions in demo mode). */
   workouts: Workout[];
+  /** Per-session best efforts, zone split and route fingerprint, keyed by detailId. */
+  summaries: SummaryState["summaries"];
+  /** Background detail fetch progress, or null. */
+  summariesSyncing: SummaryState["syncing"];
+  /** Relaxation and breathing sessions, with add/remove and the Health Connect link. */
+  mindful: ReturnType<typeof useMindful>;
+  /** Nightly HRV and sleep, beyond Polar's ~28-day window where saved. */
+  nightHistory: NightHistory;
 
   // Shared period, kept here (not per page) so it survives moving between
   // sections, just as it did when everything was one tabbed page.
@@ -70,6 +82,10 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     [isDemo, polar.exercises]
   );
 
+  const { summaries, syncing: summariesSyncing } = useSessionSummaries(workouts, isDemo, showDashboard);
+  const mindful = useMindful(isDemo, showDashboard, workouts);
+  const nightHistory = useNightHistory(isDemo, showDashboard, polar.sleep, polar.recharge, workouts, mindful.sessions);
+
   function applyCustomRange(from: string, to: string) {
     if (!from || !to || from > to) return;
     setRange(daysBetween(from, to));
@@ -81,6 +97,10 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     isDemo,
     showDashboard,
     workouts,
+    summaries,
+    summariesSyncing,
+    mindful,
+    nightHistory,
     range,
     rangeEnd,
     customFrom,

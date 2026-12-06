@@ -12,13 +12,14 @@ binding = "ASSETS"
 binding = "WORKER_SELF_REFERENCE"
 service = "polaris-next"
 
-# TODO: add a custom domain route once one is configured in the Cloudflare
-# dashboard (Workers & Pages -> polaris-next -> Settings -> Domains & Routes),
-# then update REDIRECT_URI below (and the redirect URI registered with Polar)
-# to match it. Until then this Worker is only reachable at its *.workers.dev URL.
-# [[routes]]
-# pattern = "your-custom-domain.com/*"
-# custom_domain = true
+# Custom domain. Cloudflare creates the DNS record and certificate on deploy.
+# REDIRECT_URI below and the redirect URL registered at
+# admin.polaraccesslink.com must both use this host.
+[[routes]]
+pattern = "polaris.hannahredmond.co.uk"
+custom_domain = true
+# The domain's zone in this Cloudflare account; wrangler can't always work it out.
+zone_name = "hannahredmond.co.uk"
 
 # KV namespace for sessions — dedicated to this app (previously shared with
 # the older vanilla dashboard's Worker, which pointed at the same namespace
@@ -29,10 +30,11 @@ id = "c1d8699c4b98419c97e21c2e683e0f3c"
 
 [vars]
 POLAR_CLIENT_ID = "9eab5c3c-33ae-41c0-a029-8f844033e8a3"
-REDIRECT_URI = "https://polaris-next.hmr0001.workers.dev/api/auth/callback"
+REDIRECT_URI = "https://polaris.hannahredmond.co.uk/api/auth/callback"
 
 # Workers AI — used to turn this week's already-computed HRV/sleep/activity
 # deltas into a plain-language summary. The numbers themselves are computed
 # in code, not by the model, so it can't hallucinate a stat that isn't real.
 [ai]
 binding = "AI"
+

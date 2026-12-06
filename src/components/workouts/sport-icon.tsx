@@ -2,7 +2,7 @@ import { Activity, Bike, Dumbbell, Footprints, Mountain, Waves, type LucideIcon 
 import { METRIC_COLORS } from "@/lib/metric-colors";
 import type { SportFamily } from "@/lib/workouts";
 
-const ICONS: Record<SportFamily, LucideIcon> = {
+export const SPORT_ICONS: Record<SportFamily, LucideIcon> = {
   run: Footprints,
   ride: Bike,
   swim: Waves,
@@ -13,7 +13,7 @@ const ICONS: Record<SportFamily, LucideIcon> = {
 
 /** Workouts belong to the activity metric, so they share its orange. */
 export function SportIcon({ family, size = 44 }: { family: SportFamily; size?: number }) {
-  const Icon = ICONS[family];
+  const Icon = SPORT_ICONS[family];
   return (
     <span
       aria-hidden="true"
@@ -24,3 +24,13 @@ export function SportIcon({ family, size = 44 }: { family: SportFamily; size?: n
     </span>
   );
 }
+
+/** One colour per sport, for charts that compare sports side by side. */
+export const SPORT_COLORS: Record<SportFamily, string> = {
+  run: "#FF7A1A",
+  ride: "#0EA5E9",
+  swim: "#12B3A0",
+  walk: "#7C5CFF",
+  strength: "#F43F5E",
+  other: "#94A3B8",
+};

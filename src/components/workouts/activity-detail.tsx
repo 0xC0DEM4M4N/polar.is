@@ -12,6 +12,7 @@ import { useFactText } from "@/components/workouts/use-fact-text";
 import { useActivityInsight } from "@/components/workouts/use-activity-insight";
 import { useWorkoutDetail } from "@/hooks/use-workout-detail";
 import { RouteMap } from "@/components/workouts/route-map";
+import { SessionRecords } from "@/components/workouts/session-records";
 import { METRIC_COLORS } from "@/lib/metric-colors";
 import { compareWithHistory, computeSplits, sessionFacts, type Fact, type Split } from "@/lib/workout-analysis";
 import {
@@ -81,6 +82,8 @@ export function ActivityDetail({ id }: { id: string }) {
 
       <Analysis workout={workout} detail={detail.status === "ready" ? detail.detail : null} detailLoading={detail.status === "loading"} />
 
+      <SessionRecords workout={workout} />
+
       {detail.status === "loading" && (
         <div className="py-10 flex justify-center" role="status">
           <SportLoader size={48} />
@@ -126,7 +129,7 @@ function KeyStats({ w }: { w: Workout }) {
   if (w.runningIndex) stats.push({ label: t("runningIndex"), value: String(w.runningIndex) });
 
   return (
-    <dl className="grid gap-3 grid-cols-2 sm:grid-cols-4 m-0">
+    <dl className="grid gap-3 grid-cols-2 sm:grid-cols-4">
       {stats.map((s) => (
         <div key={s.label} className="rounded-2xl p-4" style={card}>
           <dt className="eyebrow" style={{ color: "var(--text-dim)" }}>{s.label}</dt>

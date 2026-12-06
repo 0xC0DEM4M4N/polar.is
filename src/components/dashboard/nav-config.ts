@@ -2,7 +2,9 @@ import {
   Activity,
   BatteryCharging,
   Bed,
+  CalendarRange,
   CalendarDays,
+  FlaskConical,
   ChartLine,
   Footprints,
   HeartPulse,
@@ -10,6 +12,9 @@ import {
   Scale,
   Settings,
   Sparkles,
+  TrendingUp,
+  Wind,
+  Trophy,
   type LucideIcon,
 } from "lucide-react";
 import { METRIC_COLORS } from "@/lib/metric-colors";
@@ -66,10 +71,15 @@ export const SECTIONS = [
   { id: "recovery", slug: "recovery", group: "metrics", icon: BatteryCharging, color: METRIC_COLORS.recovery, usesPeriod: true },
   { id: "activity", slug: "activity", group: "metrics", icon: Footprints, color: METRIC_COLORS.activity, usesPeriod: true },
   { id: "body", slug: "body", group: "metrics", icon: Scale, color: METRIC_COLORS.body, usesPeriod: false },
+  { id: "relax", slug: "relaxation", group: "metrics", icon: Wind, color: METRIC_COLORS.mind, usesPeriod: false },
 
   // Analysis: cross-metric views
   { id: "insights", slug: "insights", group: "analysis", icon: Sparkles, usesPeriod: true },
   { id: "trends", slug: "trends", group: "analysis", icon: ChartLine, usesPeriod: true },
+  { id: "fitness", slug: "fitness", group: "analysis", icon: TrendingUp, usesPeriod: false },
+  { id: "hrv", slug: "hrv", group: "analysis", icon: FlaskConical, usesPeriod: false },
+  { id: "records", slug: "records", group: "analysis", icon: Trophy, usesPeriod: false },
+  { id: "recap", slug: "recap", group: "analysis", icon: CalendarRange, usesPeriod: false },
 
   // Account
   { id: "settings", slug: "settings", group: "account", icon: Settings, usesPeriod: false },
