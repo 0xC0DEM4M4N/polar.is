@@ -39,7 +39,7 @@ export function SetupPanel() {
         style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
       >
         <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-mint to-transparent" />
-        <h1 className="font-serif text-[26px] font-bold mb-2 tracking-tight" style={{ color: "var(--text)" }}>
+        <h1 className="font-display text-[26px] font-bold mb-2 tracking-tight" style={{ color: "var(--text)" }}>
           {t("title")}
         </h1>
         <p className="text-[13px] leading-relaxed mb-8" style={{ color: "var(--text-dim)" }}>
@@ -65,7 +65,7 @@ export function SetupPanel() {
             type="checkbox"
             id="gdpr-consent"
             className="mt-0.5 w-4 h-4 rounded cursor-pointer"
-            style={{ accentColor: "#5DCAA5" }}
+            style={{ accentColor: "var(--accent-text)" }}
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
           />
@@ -109,7 +109,7 @@ export function SetupPanel() {
             >
               <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-mint to-transparent" />
               <div className="flex items-center justify-between mb-6">
-                <h2 className="font-serif text-xl font-bold" style={{ color: "var(--text)" }}>{p("title")}</h2>
+                <h2 className="font-display text-xl font-bold" style={{ color: "var(--text)" }}>{p("title")}</h2>
                 <button onClick={closePrivacy} className="press text-[20px] leading-none" style={{ color: "var(--text-muted)" }}>&times;</button>
               </div>
               <div className="text-[12px] leading-relaxed space-y-4" style={{ color: "var(--text-dim)" }}>

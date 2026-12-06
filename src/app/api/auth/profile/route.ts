@@ -1,5 +1,13 @@
 import { getKV } from "@/lib/kv";
 
+// Slicing raw UTF-16 units (String.slice) can cut a multi-codepoint emoji
+// in half — skin-tone modifiers and ZWJ sequences are more than 2 units —
+// corrupting the stored avatar. Segmenting by grapheme keeps whole emoji intact.
+function firstGraphemes(text: string, count: number): string {
+  const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  return Array.from(segmenter.segment(text), (s) => s.segment).slice(0, count).join("");
+}
+
 function parseCookies(header: string | null): Record<string, string> {
   const cookies: Record<string, string> = {};
   if (!header) return cookies;
@@ -65,12 +73,37 @@ export async function POST(request: Request) {
       avatar?: string;
       colorFrom?: string;
       colorTo?: string;
+      heightCm?: number | null;
+      targetWeightKg?: number | null;
     };
+
+    // Callers (e.g. the Body tab's height/target-weight form) only send the
+    // fields they're changing, not the whole profile — merge onto whatever
+    // is already stored instead of defaulting everything else back to
+    // "Polar User"/mint green and silently wiping it out.
+    const existingJson = await kv.get(`profile:${userId}`);
+    const existing = existingJson ? (JSON.parse(existingJson) as Record<string, unknown>) : {};
+
+    const heightCm =
+      body.heightCm === null
+        ? undefined
+        : body.heightCm != null
+          ? Math.min(250, Math.max(100, Number(body.heightCm)))
+          : (existing.heightCm as number | undefined);
+    const targetWeightKg =
+      body.targetWeightKg === null
+        ? undefined
+        : body.targetWeightKg != null
+          ? Math.min(500, Math.max(20, Number(body.targetWeightKg)))
+          : (existing.targetWeightKg as number | undefined);
+
     const profile = {
-      name: (body.name || "Polar User").trim().slice(0, 50),
-      avatar: (body.avatar || "🧑").trim().slice(0, 2),
-      colorFrom: (body.colorFrom || "#5DCAA5").trim().slice(0, 7),
-      colorTo: (body.colorTo || "#1D9E75").trim().slice(0, 7),
+      name: body.name !== undefined ? body.name.trim().slice(0, 50) || "Polar User" : (existing.name as string) || "Polar User",
+      avatar: body.avatar !== undefined ? firstGraphemes(body.avatar.trim(), 1) || "🧑" : (existing.avatar as string) || "🧑",
+      colorFrom: body.colorFrom !== undefined ? body.colorFrom.trim().slice(0, 7) || "#5DCAA5" : (existing.colorFrom as string) || "#5DCAA5",
+      colorTo: body.colorTo !== undefined ? body.colorTo.trim().slice(0, 7) || "#1D9E75" : (existing.colorTo as string) || "#1D9E75",
+      heightCm,
+      targetWeightKg,
       userId,
       updatedAt: new Date().toISOString(),
     };

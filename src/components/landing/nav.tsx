@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
 import { Logo } from "@/components/ui/logo";
 
 export function Nav() {
@@ -11,7 +11,7 @@ export function Nav() {
     <nav className="flex justify-between items-center px-8 py-5" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
       <div className="flex items-center gap-2.5">
         <Logo />
-        <span className="font-serif text-xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
+        <span className="font-display text-xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
           polar<span className="text-mint">.</span>
           <span style={{ opacity: 0.35 }}>is</span>
         </span>

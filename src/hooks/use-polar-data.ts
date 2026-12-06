@@ -38,7 +38,12 @@ export function usePolarData(enabled: boolean) {
 
   const fetchAll = useCallback(async () => {
     if (!enabled) return;
-    setData((d) => ({ ...d, loading: true, error: null }));
+    // No spinner currently reads `loading` mid-fetch, so setting it here
+    // would only cost an extra render with the same sleep/recharge/etc.
+    // array references but brand-new inline dataset/array literals passed
+    // to the charts — enough of a reference change to make each chart's
+    // data-update effect fire and animate once for nothing, then again for
+    // the real data once it lands. Skip straight to the real update.
     try {
       const results = await Promise.allSettled([
         fetch("/api/proxy/sleep").then((r) => r.json()),
@@ -57,8 +62,14 @@ export function usePolarData(enabled: boolean) {
         activitySamples:
           results[3].status === "fulfilled" ? (results[3].value as ActivitySamplesData) : null,
         heartRate: results[4].status === "fulfilled" ? (results[4].value as HeartRateData) : null,
-        exercises: results[5].status === "fulfilled" ? (results[5].value as ExerciseData[]) : null,
-        cardioLoad: results[6].status === "fulfilled" ? (results[6].value as CardioLoadData) : null,
+        exercises:
+          results[5].status === "fulfilled" && Array.isArray(results[5].value)
+            ? (results[5].value as ExerciseData[])
+            : null,
+        cardioLoad:
+          results[6].status === "fulfilled" && Array.isArray(results[6].value)
+            ? (results[6].value as CardioLoadData)
+            : null,
         loading: false,
         error: null,
       });

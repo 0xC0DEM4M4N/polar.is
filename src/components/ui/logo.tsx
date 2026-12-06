@@ -12,7 +12,7 @@ export function Logo({ className }: { className?: string }) {
         y1="10"
         x2="11"
         y2="10"
-        stroke="#5DCAA5"
+        stroke="#C6F432"
         strokeWidth="1.8"
         strokeLinecap="round"
         opacity="0.6"
@@ -22,7 +22,7 @@ export function Logo({ className }: { className?: string }) {
         y1="14"
         x2="9"
         y2="14"
-        stroke="#5DCAA5"
+        stroke="#C6F432"
         strokeWidth="1.4"
         strokeLinecap="round"
         opacity="0.35"
@@ -32,7 +32,7 @@ export function Logo({ className }: { className?: string }) {
         y1="18"
         x2="10"
         y2="18"
-        stroke="#5DCAA5"
+        stroke="#C6F432"
         strokeWidth="1.1"
         strokeLinecap="round"
         opacity="0.18"
@@ -40,13 +40,13 @@ export function Logo({ className }: { className?: string }) {
       <polyline
         points="10,18 13,18 16,9 19,27 22,12 25,20 26,16 27,16"
         fill="none"
-        stroke="#5DCAA5"
+        stroke="#C6F432"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="16" cy="9" r="2" fill="#5DCAA5" />
-      <circle cx="25" cy="20" r="2" fill="#1D9E75" />
+      <circle cx="16" cy="9" r="2" fill="#C6F432" />
+      <circle cx="25" cy="20" r="2" fill="#8FB51F" />
     </svg>
   );
 }

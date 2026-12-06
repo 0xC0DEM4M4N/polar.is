@@ -42,15 +42,42 @@
       "heading": "Polar Flow vs polar.is",
       "description": "What you get when you go beyond the default",
       "items": [
-        { "from": "Sleep score = single number", "to": "Correlated with training load, HRV, recovery debt" },
-        { "from": "Nightly Recharge buried in menus", "to": "Morning briefing with readiness ring + recommendation" },
-        { "from": "Activity = step bar chart", "to": "Recovery vs activity balance with debt tracking" },
-        { "from": "Workouts = isolated events", "to": "Fitness trajectory over months" },
-        { "from": "HR zones = per-workout only", "to": "Weekly distribution across all activities" },
-        { "from": "No \"form\" concept", "to": "Training stress balance (load vs tolerance)" },
-        { "from": "No sleep stage trends", "to": "Sleep architecture timeline" },
-        { "from": "No narrative insights", "to": "\"Why do I feel like crap?\" engine" },
-        { "from": "28-day data only", "to": "Unlimited historical trends" }
+        {
+          "from": "Sleep score = single number",
+          "to": "Correlated with training load, HRV, recovery debt"
+        },
+        {
+          "from": "Nightly Recharge buried in menus",
+          "to": "Morning briefing with readiness ring + recommendation"
+        },
+        {
+          "from": "Activity = step bar chart",
+          "to": "Recovery vs activity balance with debt tracking"
+        },
+        {
+          "from": "Workouts = isolated events",
+          "to": "Fitness trajectory over months"
+        },
+        {
+          "from": "HR zones = per-workout only",
+          "to": "Weekly distribution across all activities"
+        },
+        {
+          "from": "No \"form\" concept",
+          "to": "Training stress balance (load vs tolerance)"
+        },
+        {
+          "from": "No sleep stage trends",
+          "to": "Sleep architecture timeline"
+        },
+        {
+          "from": "No narrative insights",
+          "to": "\"Why do I feel like crap?\" engine"
+        },
+        {
+          "from": "28-day data only",
+          "to": "Unlimited historical trends"
+        }
       ]
     },
     "useCases": {
@@ -92,10 +119,6 @@
         "title": "\"Is my body coping with nights?\"",
         "description": "See how night shifts wreck your recovery in real data. Track HRV decline, sleep quality collapse, and cumulative fatigue."
       }
-    },
-    "footer": {
-      "brand": "not affiliated with Polar Electro Oy · polaris.app",
-      "uicons": "Uicons by Flaticon"
     }
   },
   "dashboard": {
@@ -126,19 +149,9 @@
       "contactText": "For privacy questions, contact us through the dashboard.",
       "understand": "I understand"
     },
-    "tabs": {
-      "overview": "Overview",
-      "today": "Today",
-      "heartRate": "Heart Rate",
-      "sleep": "Sleep",
-      "activity": "Activity",
-      "recovery": "Recovery",
-      "insights": "Insights",
-      "compare": "Compare"
-    },
     "period": "Period",
     "refresh": "Refresh",
-    "synced": "SYNCED JUST NOW",
+    "synced": "Synced just now",
     "noData": {
       "title": "No data found",
       "description": "Your Polar account doesn't have data for the selected period. Sync your watch with the Polar Flow app — open the app on your phone, pull down to refresh, and wait for the sync to complete."
@@ -168,12 +181,308 @@
       "colors": "Colours",
       "disconnect": "Disconnect",
       "deleteData": "Delete Data",
-      "deleteAccount": "Delete Account"
+      "deleteAccount": "Delete Account",
+      "profileHint": "How your name and avatar appear across the dashboard.",
+      "colorFrom": "Colour from",
+      "colorTo": "Colour to",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "saveFailed": "Couldn’t save your settings. Try again.",
+      "account": "Connection & data",
+      "accountHint": "Disconnect signs you out. Deleting removes your session and everything polar.is stores about you.",
+      "deleteConfirm": "Delete everything polar.is stores about you? This can’t be undone. Your data in Polar Flow is not affected.",
+      "deleteConfirmButton": "Yes, delete my data",
+      "cancel": "Cancel",
+      "demoUnavailable": "Settings aren’t available in demo mode. Sign in to edit your profile.",
+      "signInRequired": "Sign in to edit your profile settings."
+    },
+    "nav": {
+      "label": "Dashboard sections",
+      "menu": "Menu",
+      "open": "Open navigation",
+      "close": "Close navigation",
+      "skip": "Skip to content",
+      "groups": {
+        "summary": "Summary",
+        "metrics": "Metrics",
+        "analysis": "Analysis",
+        "account": "Account"
+      }
+    },
+    "sections": {
+      "overview": {
+        "label": "Overview",
+        "description": "The headlines for your chosen period, with this week’s digest."
+      },
+      "today": {
+        "label": "Today",
+        "description": "A 24-hour view of heart rate, steps and sleep for one day."
+      },
+      "sleep": {
+        "label": "Sleep",
+        "description": "Duration, score and sleep architecture, night by night."
+      },
+      "heartRate": {
+        "label": "Heart rate",
+        "description": "Continuous heart rate, its distribution and your resting trend."
+      },
+      "recovery": {
+        "label": "Recovery",
+        "description": "HRV, ANS charge and Nightly Recharge across the period."
+      },
+      "activity": {
+        "label": "Daily activity",
+        "description": "Steps, active calories and active time, day by day."
+      },
+      "body": {
+        "label": "Body",
+        "description": "Weight and body details you log yourself."
+      },
+      "insights": {
+        "label": "Insights",
+        "description": "Readiness, recovery debt, zones and training load."
+      },
+      "trends": {
+        "label": "Trends",
+        "description": "Compare one period against the one before it."
+      },
+      "settings": {
+        "label": "Settings",
+        "description": "Your profile, your Polar connection and your data."
+      },
+      "activities": {
+        "label": "Activities",
+        "description": "Every session from your Polar watch, each with its own analysis."
+      }
+    },
+    "lastNDays": "Last {count} days",
+    "customStart": "Custom range start",
+    "customEnd": "Custom range end",
+    "checkingSession": "Checking session…",
+    "account": {
+      "menu": "Account menu for {name}"
+    },
+    "briefing": {
+      "greeting": {
+        "morning": "Good morning, {name}",
+        "afternoon": "Good afternoon, {name}",
+        "evening": "Good evening, {name}"
+      },
+      "greetingAnon": {
+        "morning": "Good morning",
+        "afternoon": "Good afternoon",
+        "evening": "Good evening"
+      },
+      "readiness": "Readiness",
+      "band": {
+        "push": "Ready to push",
+        "steady": "Steady day",
+        "easy": "Take it easy"
+      },
+      "hrvVsAvg": "Your HRV is {pct}% {direction, select, above {above} other {below}} your {days}-night average.",
+      "hrvSame": "Your HRV is right on your {days}-night average.",
+      "slept": "You slept {hours} h {minutes} min.",
+      "advice": {
+        "push": "A good day for a hard session.",
+        "steady": "Fine for steady, moderate training.",
+        "easy": "Favour rest or easy movement today."
+      },
+      "seeWhy": "See why",
+      "todayTimeline": "Today’s timeline",
+      "vitals": {
+        "sleep": "Sleep",
+        "hrv": "HRV",
+        "rhr": "Resting heart rate"
+      },
+      "week": {
+        "title": "Your week",
+        "empty": "Your week’s story appears once a few days have synced.",
+        "stripLabel": "Steps per day, last 7 days: {list}"
+      },
+      "highlights": {
+        "title": "Highlights",
+        "empty": "Highlights appear once you have a few days of data.",
+        "hrvBestRecent": {
+          "title": "Best HRV in {days} nights",
+          "sub": "{value} ms last night"
+        },
+        "hrvBest": {
+          "title": "Best HRV this period: {value} ms",
+          "sub": "{date}"
+        },
+        "sleepStreak": {
+          "title": "{nights} nights over 7 hours in a row",
+          "sub": "Your current sleep streak"
+        },
+        "sleepNights": {
+          "title": "{count} of {total} nights over 7 hours",
+          "sub": "In the selected period"
+        },
+        "stepsBest": {
+          "title": "Biggest day: {value} steps",
+          "sub": "{date}"
+        },
+        "rhrLow": {
+          "title": "Lowest resting heart rate: {value} bpm",
+          "sub": "{date}"
+        }
+      },
+      "metrics": {
+        "title": "Your metrics",
+        "sleepUnit": "h avg",
+        "heartRateUnit": "bpm resting",
+        "recoveryUnit": "ms HRV",
+        "activityUnit": "steps/day"
+      },
+      "recent": "Recent activities",
+      "eyebrow": "{date} · Morning briefing"
     }
   },
   "auth": {
     "loggedIn": "Logged in",
     "loggedOut": "Logged out",
     "sessionExpired": "Session expired"
+  },
+  "footer": {
+    "disclaimer": "not affiliated with Polar Electro Oy",
+    "uicons": "Uicons by Flaticon",
+    "coffee": "Buy me a coffee",
+    "coffeeLabel": "Buy me a coffee (opens in a new tab)"
+  },
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "switch": "Theme: {current}. Switch to {next}"
+  },
+  "activities": {
+    "recent": "Recent activities",
+    "seeAll": "See all",
+    "filter": "Filter by sport",
+    "families": {
+      "all": "All",
+      "run": "Runs",
+      "ride": "Rides",
+      "swim": "Swims",
+      "walk": "Walks & hikes",
+      "strength": "Strength",
+      "other": "Other"
+    },
+    "totals": {
+      "sessions": "Sessions",
+      "time": "Time",
+      "distance": "Distance",
+      "load": "Training load",
+      "note": "Totals for the last 30 days."
+    },
+    "monthSummary": "{count, plural, one {# activity} other {# activities}} · {km} km",
+    "showMore": "Show {count} more",
+    "demoNote": "These are sample sessions for the demo.",
+    "empty": {
+      "title": "No activities yet",
+      "body": "Training sessions you record on your Polar watch appear here once they sync to Polar Flow. Polar shares the last 30 days when you first connect; from then on, polar.is keeps every session it sees."
+    },
+    "stats": {
+      "distance": "Distance",
+      "duration": "Duration",
+      "pace": "Avg pace",
+      "speed": "Avg speed",
+      "hrAvg": "Avg heart rate",
+      "hrMax": "Max heart rate",
+      "calories": "Calories",
+      "load": "Training load",
+      "runningIndex": "Running index"
+    },
+    "facts": {
+      "further": "{pct}% further than your usual {sport}",
+      "shorter": "{pct}% shorter than usual",
+      "longer": "{pct}% longer than usual",
+      "briefer": "{pct}% shorter session than usual",
+      "quicker": "{secPerUnit} s/{unit, select, km {km} other {100 m}} quicker than usual",
+      "slower": "{secPerUnit} s/{unit, select, km {km} other {100 m}} slower than usual",
+      "fasterSpeed": "{pct}% faster than usual",
+      "slowerSpeed": "{pct}% slower than usual",
+      "hrLower": "Heart rate {bpm} bpm lower than usual",
+      "hrHigher": "Heart rate {bpm} bpm higher than usual",
+      "efficient": "{pct}% more speed per heartbeat",
+      "lessEfficient": "{pct}% less speed per heartbeat",
+      "harder": "{pct}% harder than usual (training load)",
+      "easier": "{pct}% easier than usual (training load)",
+      "longestIn": "Longest {sport} in {days} days",
+      "fastestIn": "Fastest {sport} in {days} days",
+      "negativeSplit": "Negative split: second half {pct}% quicker",
+      "fadedLate": "Second half {pct}% slower",
+      "drift": "{pct, select, 0 {Steady heart rate (no drift)} other {{pct}% heart-rate drift}}",
+      "zoneMix": "Mostly zone {zone} ({pct}%) · {easyPct}% easy"
+    },
+    "analysis": {
+      "title": "How you did",
+      "notEnough": "Do a few more {sport}s and polar.is will start comparing each one with your usual.",
+      "thinking": "Reading your session…",
+      "fallbackLead": "Compared with your usual {sport}, here’s what stood out:",
+      "basis": "Compared with your previous {count} {sport} sessions from the last 90 days.",
+      "basisSession": "Read from this session’s own data.",
+      "aiNote": "Worded by AI from these numbers."
+    },
+    "detail": {
+      "back": "All activities",
+      "loading": "Loading session detail",
+      "metaTitle": "Activity",
+      "unavailable": "Heart-rate, pace and route detail aren’t available for this session. Polar only shares that detail for 30 days after upload; polar.is keeps it from then on for any session you open.",
+      "error": "Couldn’t load this session’s detail from Polar. Try again in a minute.",
+      "notFoundTitle": "Activity not found",
+      "notFoundBody": "This session isn’t in your synced activities. It may be older than polar.is has seen, or it was removed in Polar Flow.",
+      "hrChart": "Heart rate",
+      "hrChartSub": "Beats per minute through the session",
+      "hrChartAria": "Heart rate through the session, averaging {avg} bpm and peaking at {max} bpm",
+      "paceChart": "Pace",
+      "paceChartSub": "Minutes per km, lower is quicker",
+      "paceChartAria": "Pace through the session in minutes per kilometre",
+      "speedChart": "Speed",
+      "speedChartSub": "Kilometres per hour",
+      "speedChartAria": "Speed through the session in kilometres per hour",
+      "zones": "Heart-rate zones",
+      "zonesSub": "Time spent in each zone",
+      "zone": "Zone {n}",
+      "zonesRanges": "Zone ranges (bpm) {list}",
+      "route": "Route",
+      "routeSub": "Your GPS track",
+      "routeAria": "Map of the route, from start to finish",
+      "start": "Start",
+      "finish": "Finish",
+      "splits": "Splits",
+      "splitsSub": "Pace and heart rate for each kilometre",
+      "splitsSubRide": "Speed and heart rate for each 5 km",
+      "paceCol": "Pace",
+      "speedCol": "Speed",
+      "barCol": "Relative pace",
+      "hrCol": "bpm",
+      "fastest": "Fastest",
+      "elevation": "Elevation",
+      "elevationSub": "Metres above sea level",
+      "elevationAria": "Elevation profile through the session",
+      "colour": {
+        "label": "Colour the route by",
+        "plain": "Plain",
+        "pace": "Pace",
+        "speed": "Speed",
+        "hr": "Heart rate",
+        "elevation": "Elevation",
+        "gradient": "Gradient",
+        "low": "Lowest:",
+        "high": "Highest:"
+      },
+      "routeAriaColoured": "Map of the route, coloured by {by} from start to finish",
+      "privacyNote": "First and last {m} m hidden for privacy",
+      "routeHidden": "This route is too short to show once the first and last 300 m are hidden for privacy.",
+      "routeHiddenSub": "Hidden for privacy"
+    }
+  },
+  "dailyActivity": {
+    "stepsTitle": "Daily steps",
+    "stepsSub": "10,000-step goal met on {met} of {total} days",
+    "kcalTitle": "Active calories",
+    "kcalSub": "kcal burned each day"
   }
 }

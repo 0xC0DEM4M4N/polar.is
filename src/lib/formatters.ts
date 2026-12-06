@@ -61,3 +61,13 @@ export function getDays(range: number, end?: string): string[] {
   }
   return days;
 }
+
+// Inclusive day count between two YYYY-MM-DD dates, so a custom range
+// picker's from/to can be turned into the same "N days ending on X" shape
+// getDays already expects.
+export function daysBetween(from: string, to: string): number {
+  const start = new Date(from + "T00:00:00");
+  const end = new Date(to + "T00:00:00");
+  const diff = Math.round((end.getTime() - start.getTime()) / 86400000);
+  return Math.max(1, diff + 1);
+}

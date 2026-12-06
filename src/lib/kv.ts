@@ -18,5 +18,6 @@ export function getKV() {
     get: async () => null,
     put: async () => {},
     delete: async () => {},
+    list: async () => ({ keys: [], list_complete: true, cacheStatus: null }),
   };
 }

@@ -4,7 +4,8 @@ import { useState, useMemo } from "react";
 import { LineChart } from "@/components/charts/line-chart";
 import { DoughnutChart } from "@/components/charts/doughnut-chart";
 import { generateDemoHRDay } from "@/lib/demo-data";
-import type { HeartRateData, HeartRateSample } from "@/types/polar";
+import { getHeartRateDays, getHeartRateSamples, getHRSampleValue, getHRSampleDate } from "@/lib/data-extractors";
+import type { HeartRateData } from "@/types/polar";
 
 interface HeartRateTabProps {
   heartRate: HeartRateData | null;
@@ -17,16 +18,16 @@ export function HeartRateTab({ heartRate, isDemo, range }: HeartRateTabProps) {
 
   const dayData = useMemo(() => {
     if (isDemo) return generateDemoHRDay(date);
-    const days = heartRate?.heart_rates || [];
+    const days = getHeartRateDays(heartRate);
     return days.find((d) => (d.date || "").startsWith(date)) || days[days.length - 1];
   }, [heartRate, isDemo, date]);
 
-  const samples = (dayData as Record<string, unknown> | undefined)?.samples as HeartRateSample[] | undefined || (dayData as Record<string, unknown> | undefined)?.heart_rate_samples as HeartRateSample[] | undefined || [];
+  const samples = getHeartRateSamples(dayData);
   const labels = samples.map((s) => {
-    const dt = new Date(s.datetime || s.time || "");
+    const dt = getHRSampleDate(dayData, s);
     return isNaN(dt.getTime()) ? "" : dt.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
   });
-  const values = samples.map((s) => s["heart-rate"] ?? s.heartRate ?? s.value ?? 0);
+  const values = samples.map((s) => getHRSampleValue(s));
 
   // Simple zone distribution
   const zones = [0, 0, 0, 0, 0];
@@ -53,7 +54,7 @@ export function HeartRateTab({ heartRate, isDemo, range }: HeartRateTabProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 mb-3.5">
         <div className="lg:col-span-2 rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
           <div className="mb-4">
-            <div className="font-serif text-sm font-bold" style={{ color: "var(--text)" }}>Continuous Heart Rate</div>
+            <h2 className="font-display text-sm font-bold" style={{ color: "var(--text)" }}>Continuous Heart Rate</h2>
             <div className="text-[11px] mt-0.5" style={{ color: "var(--text-muted)" }}>5-minute samples throughout the day</div>
           </div>
           <LineChart
@@ -62,7 +63,7 @@ export function HeartRateTab({ heartRate, isDemo, range }: HeartRateTabProps) {
               {
                 label: "HR",
                 data: values,
-                borderColor: "#e8304a",
+                borderColor: "#F43F5E",
                 backgroundColor: "transparent",
                 borderWidth: 1.5,
                 tension: 0.3,
@@ -70,25 +71,27 @@ export function HeartRateTab({ heartRate, isDemo, range }: HeartRateTabProps) {
               },
             ]}
             height={260}
+            ariaLabel={`Heart rate throughout ${date}, sampled every 5 minutes, ${values.length ? `ranging from ${Math.min(...values)} to ${Math.max(...values)} bpm` : "no data"}`}
           />
         </div>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
         <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
           <div className="mb-4">
-            <div className="font-serif text-sm font-bold" style={{ color: "var(--text)" }}>HR Distribution</div>
+            <h2 className="font-display text-sm font-bold" style={{ color: "var(--text)" }}>HR Distribution</h2>
             <div className="text-[11px] mt-0.5" style={{ color: "var(--text-muted)" }}>Heart rate zones for the day</div>
           </div>
           <DoughnutChart
             labels={["Zone 1", "Zone 2", "Zone 3", "Zone 4", "Zone 5"]}
             data={zones}
-            backgroundColor={["#5DCAA5", "#378ADD", "#EF9F27", "#e8304a", "#a78bfa"]}
+            backgroundColor={["#FDA4AF", "#FB7185", "#F43F5E", "#E11D48", "#9F1239"]}
             height={200}
+            ariaLabel={`Heart rate zone distribution for ${date}: Zone 1 ${zones[0]} samples, Zone 2 ${zones[1]}, Zone 3 ${zones[2]}, Zone 4 ${zones[3]}, Zone 5 ${zones[4]}`}
           />
         </div>
         <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
           <div className="mb-4">
-            <div className="font-serif text-sm font-bold" style={{ color: "var(--text)" }}>Resting HR Trend</div>
+            <h2 className="font-display text-sm font-bold" style={{ color: "var(--text)" }}>Resting HR Trend</h2>
             <div className="text-[11px] mt-0.5" style={{ color: "var(--text-muted)" }}>Across selected period</div>
           </div>
           <div className="h-[200px] flex items-center justify-center text-sm" style={{ color: "var(--text-muted)" }}>

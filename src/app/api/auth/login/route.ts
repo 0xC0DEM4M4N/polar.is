@@ -1,4 +1,5 @@
 import { getKV } from "@/lib/kv";
+import { routing } from "@/lib/i18n/routing";
 
 const POLAR_AUTH_URL = "https://flow.polar.com/oauth2/authorization";
 
@@ -14,15 +15,20 @@ async function randomState(): Promise<string> {
   return base64url(buf.buffer);
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   const state = await randomState();
   const env = process.env as {
     POLAR_CLIENT_ID?: string;
     REDIRECT_URI?: string;
   };
 
+  const requestedLocale = new URL(request.url).searchParams.get("locale") || "";
+  const locale = routing.locales.includes(requestedLocale as (typeof routing.locales)[number])
+    ? requestedLocale
+    : routing.defaultLocale;
+
   const kv = getKV();
-  await kv.put(`state:${state}`, "1", { expirationTtl: 600 });
+  await kv.put(`state:${state}`, locale, { expirationTtl: 600 });
 
   const redirectUrl = new URL(POLAR_AUTH_URL);
   redirectUrl.searchParams.set("client_id", env.POLAR_CLIENT_ID!);

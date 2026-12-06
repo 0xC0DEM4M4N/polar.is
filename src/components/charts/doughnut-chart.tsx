@@ -18,9 +18,10 @@ interface DoughnutChartProps {
   data: number[];
   backgroundColor: string[];
   height?: number;
+  ariaLabel?: string;
 }
 
-export function DoughnutChart({ labels, data, backgroundColor, height = 200 }: DoughnutChartProps) {
+export function DoughnutChart({ labels, data, backgroundColor, height = 200, ariaLabel }: DoughnutChartProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef = useRef<Chart | null>(null);
   const colors = useChartColors();
@@ -59,5 +60,9 @@ export function DoughnutChart({ labels, data, backgroundColor, height = 200 }: D
     return () => { chartRef.current?.destroy(); };
   }, [labels, data, backgroundColor, colors]);
 
-  return <div style={{ height }}><canvas ref={canvasRef} /></div>;
+  return (
+    <div style={{ height }} role={ariaLabel ? "img" : undefined} aria-label={ariaLabel}>
+      <canvas ref={canvasRef} aria-hidden="true" />
+    </div>
+  );
 }

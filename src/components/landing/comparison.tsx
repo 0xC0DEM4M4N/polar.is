@@ -11,7 +11,7 @@ export function Comparison() {
       <div className="text-[10px] text-mint tracking-widest uppercase mb-4">
         {t("title")}
       </div>
-      <h2 className="font-serif text-[32px] font-bold leading-[1.15] mb-3 tracking-tight">
+      <h2 className="font-display text-[32px] font-bold leading-[1.15] mb-3 tracking-tight">
         {t("heading")}
       </h2>
       <p className="text-sm leading-relaxed mb-9 font-light" style={{ color: "var(--text-dim)" }}>

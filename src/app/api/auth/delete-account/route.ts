@@ -35,6 +35,16 @@ function isLocalhost(urlStr: string): boolean {
   return url.hostname === "localhost" || url.hostname === "127.0.0.1";
 }
 
+// KV lists at most 1,000 keys per call, so follow the cursor until done.
+async function deleteByPrefix(kv: ReturnType<typeof getKV>, prefix: string) {
+  let cursor: string | undefined;
+  do {
+    const page = (await kv.list({ prefix, cursor })) as { keys: { name: string }[]; list_complete: boolean; cursor?: string };
+    await Promise.all(page.keys.map((k) => kv.delete(k.name)));
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+}
+
 export async function POST(request: Request) {
   const kv = getKV();
 
@@ -47,6 +57,10 @@ export async function POST(request: Request) {
       const session = JSON.parse(sessionJson) as { user?: string };
       if (session.user) {
         await kv.delete(`consent:${session.user}`);
+        await kv.delete(`exercises-cache:${session.user}`);
+        await kv.delete(`profile:${session.user}`);
+        await deleteByPrefix(kv, `weight:${session.user}:`);
+        await deleteByPrefix(kv, `exercise-detail:${session.user}:`);
       }
     }
     await kv.delete(sessionId);

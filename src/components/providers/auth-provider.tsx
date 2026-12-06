@@ -8,6 +8,7 @@ import {
   useCallback,
   type ReactNode,
 } from "react";
+import { useLocale } from "next-intl";
 import type { UserProfile } from "@/types/profile";
 
 interface AuthContextValue {
@@ -32,6 +33,7 @@ export function useAuth() {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const locale = useLocale();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isDemo, setIsDemo] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -74,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   function login() {
-    window.location.href = "/api/auth/login";
+    window.location.href = `/api/auth/login?locale=${locale}`;
   }
 
   async function logout() {

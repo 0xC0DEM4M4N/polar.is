@@ -1,17 +1,18 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { useState, useRef, useEffect } from "react";
+import { ChevronDown } from "lucide-react";
 import { routing } from "@/lib/i18n/routing";
+import { usePathname, useRouter } from "@/lib/i18n/navigation";
 
-const FLAGS: Record<string, string> = {
+export const LOCALE_FLAGS: Record<string, string> = {
   "en-gb": "🇬🇧",
   "en-us": "🇺🇸",
   "fr-fr": "🇫🇷",
 };
 
-const LABELS: Record<string, string> = {
+export const LOCALE_LABELS: Record<string, string> = {
   "en-gb": "English (UK)",
   "en-us": "English (US)",
   "fr-fr": "Français",
@@ -23,62 +24,64 @@ export function LocaleSwitcher() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const t = useTranslations("nav");
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    if (!open) return;
     function handleClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    }
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
         setOpen(false);
+        triggerRef.current?.focus();
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [open]);
 
   function switchLocale(newLocale: string) {
-    const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
-    router.push(newPath);
+    // Same page, other locale: the i18n router swaps the prefix for us.
+    router.replace(pathname, { locale: newLocale });
     setOpen(false);
   }
 
   return (
     <div className="relative" ref={ref}>
       <button
+        ref={triggerRef}
+        type="button"
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 text-xs rounded-lg px-2.5 py-1.5 transition-all cursor-pointer"
-        style={{
-          background: "var(--surface)",
-          border: "1px solid var(--border)",
-          color: "var(--text-dim)",
-        }}
+        aria-expanded={open}
+        aria-haspopup="true"
+        className="press flex items-center gap-1.5 text-xs font-medium rounded-full px-3 min-h-[36px] cursor-pointer"
+        style={{ background: "var(--surface-light)", border: "1px solid var(--border)", color: "var(--text-dim)" }}
       >
-        <span className="text-base leading-none">{FLAGS[locale]}</span>
-        <span>{LABELS[locale]}</span>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
+        <span className="text-base leading-none" aria-hidden="true">{LOCALE_FLAGS[locale]}</span>
+        <span>{LOCALE_LABELS[locale]}</span>
+        <ChevronDown size={12} aria-hidden="true" />
       </button>
       {open && (
         <div
-          className="absolute right-0 top-full mt-2 rounded-xl py-2 min-w-[180px] z-50"
-          style={{
-            background: "var(--surface)",
-            border: "1px solid var(--border)",
-            boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
-          }}
+          className="glass-popover materialize-enter absolute right-0 top-full mt-2 rounded-2xl py-2 min-w-[180px] z-50"
         >
           {routing.locales.map((l) => (
             <button
               key={l}
+              type="button"
+              lang={l}
               onClick={() => switchLocale(l)}
-              className="w-full text-left px-4 py-2 text-xs transition-colors cursor-pointer flex items-center gap-2"
-              style={{
-                color: l === locale ? "#5DCAA5" : "var(--text-dim)",
-                background: "transparent",
-              }}
+              aria-current={l === locale ? "true" : undefined}
+              className="menu-item w-full text-left px-4 min-h-[36px] text-xs cursor-pointer flex items-center gap-2"
+              style={{ color: l === locale ? "var(--accent-text)" : "var(--text-dim)" }}
             >
-              <span className="text-base leading-none">{FLAGS[l]}</span>
-              <span>{LABELS[l]}</span>
+              <span className="text-base leading-none" aria-hidden="true">{LOCALE_FLAGS[l]}</span>
+              <span>{LOCALE_LABELS[l]}</span>
             </button>
           ))}
         </div>

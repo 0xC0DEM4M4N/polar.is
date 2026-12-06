@@ -20,7 +20,7 @@ export function UseCases() {
       <div className="text-[10px] text-mint tracking-widest uppercase mb-4">
         {t("title")}
       </div>
-      <h2 className="font-serif text-[32px] font-bold leading-[1.15] mb-3 tracking-tight">
+      <h2 className="font-display text-[32px] font-bold leading-[1.15] mb-3 tracking-tight">
         {t("heading")}
       </h2>
       <p className="text-sm leading-relaxed mb-9 font-light" style={{ color: "var(--text-dim)" }}>
@@ -39,7 +39,7 @@ export function UseCases() {
             <div className="text-[10px] text-mint tracking-widest uppercase mb-2">
               {t(`${key}.label`)}
             </div>
-            <div className="font-serif text-lg font-bold mb-1" style={{ color: "var(--text)" }}>
+            <div className="font-display text-lg font-bold mb-1" style={{ color: "var(--text)" }}>
               {t(`${key}.title`)}
             </div>
             <div className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>

@@ -20,6 +20,7 @@ export interface SleepNight {
   deep_sleep?: number;
   light_sleep?: number;
   rem_sleep?: number;
+  unrecognized_sleep_stage?: number;
   awake?: number;
 }
 
@@ -29,6 +30,13 @@ export interface SleepData {
 
 export interface RechargeNight {
   date?: string;
+  // Real Polar /v3/users/nightly-recharge field names.
+  heart_rate_avg?: number;
+  heart_rate_variability_avg?: number;
+  nightly_recharge_status?: number; // 1 (very poor) – 6 (very good)
+  ans_charge_status?: number; // 1 (much below usual) – 5 (much above usual)
+  breathing_rate_avg?: number;
+  // Aliases kept for demo data / other API shapes.
   heart_rate_variability?: number;
   hrv?: number;
   "heart-rate-variability"?: number;
@@ -63,28 +71,36 @@ export interface ActivityDay {
   active_steps?: number;
   distance?: number;
   duration?: number;
+  // Polar's real /v3/users/activities response: an ISO-8601 duration
+  // string ("PT8H58M"), not a plain number of minutes.
+  active_duration?: string;
 }
 
 export interface ActivitySamples {
   date?: string;
-  steps?: { samples?: { timestamp?: string; time?: string; steps?: number }[] };
+  // Polar's real field is total_steps, not a bare number; samples' real
+  // fields are steps + timestamp (an ISO-ish "2025-08-14T00:02" string).
+  steps?: { interval_ms?: number; total_steps?: number; samples?: { timestamp?: string; time?: string; steps?: number }[] };
 }
 
-export interface ActivityData {
-  activities?: ActivityDay[];
-}
+// Demo data and older shapes wrap the list as { activities: [...] }; Polar's
+// real /v3/users/activities response is a bare array of ActivityDay.
+export type ActivityData = { activities?: ActivityDay[] } | ActivityDay[];
 
-export interface ActivitySamplesData {
-  activities?: ActivitySamples[];
-}
+// Polar's real /v3/users/activities/samples response is a bare array of
+// ActivitySamples day-objects, not { activities: [...] }.
+export type ActivitySamplesData = { activities?: ActivitySamples[] } | ActivitySamples[];
 
 export interface HeartRateSample {
   datetime?: string;
   time?: string;
+  // Polar's real per-sample field: a time-only string ("14:23:00") that
+  // needs the containing day's date prefixed to become a full datetime.
   sample_time?: string;
   "heart-rate"?: number;
   heartRate?: number;
   value?: number;
+  // Polar's real per-sample heart rate field name.
   heart_rate?: number;
 }
 
@@ -95,17 +111,22 @@ export interface HeartRateDay {
   heart_rates?: { heart_rate_samples?: HeartRateSample[] }[];
 }
 
-export interface HeartRateData {
-  heart_rates?: HeartRateDay[];
-}
+// Polar's real /v3/users/continuous-heart-rate response is a bare array of
+// HeartRateDay (each { date, heart_rate_samples }), not { heart_rates: [...] }.
+export type HeartRateData = { heart_rates?: HeartRateDay[] } | HeartRateDay[];
 
-export interface CardioLoadData {
+export interface CardioLoadDay {
+  date?: string;
+  cardio_load_status?: string;
+  cardio_load_ratio?: number;
   cardio_load?: number;
-  load?: number;
   strain?: number;
   tolerance?: number;
-  status?: string;
 }
+
+// Polar's real /v3/users/cardio-load response is a bare array of daily
+// entries (like activities/exercises), not a single summary object.
+export type CardioLoadData = CardioLoadDay[];
 
 export interface ExerciseData {
   id?: string;

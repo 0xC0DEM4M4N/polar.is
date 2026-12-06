@@ -2,9 +2,16 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Monitor, Moon, Sun } from "lucide-react";
 
+const ORDER = ["system", "light", "dark"] as const;
+type ThemeChoice = (typeof ORDER)[number];
+
+/** Cycles System → Light → Dark. The label states the current theme and what a press does. */
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
+  const t = useTranslations("theme");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -12,27 +19,17 @@ export function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return <div className="theme-btn" />;
+    return <div className="theme-btn" aria-hidden="true" />;
   }
 
-  const isLight = theme === "light";
+  const current: ThemeChoice = (ORDER as readonly string[]).includes(theme ?? "") ? (theme as ThemeChoice) : "system";
+  const next = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];
+  const Icon = current === "light" ? Sun : current === "dark" ? Moon : Monitor;
+  const label = t("switch", { current: t(current), next: t(next) });
 
   return (
-    <button
-      className="theme-btn"
-      onClick={() => setTheme(isLight ? "dark" : "light")}
-      title="Toggle theme"
-    >
-      {isLight ? (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="5" />
-          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-        </svg>
-      ) : (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-      )}
+    <button type="button" className="theme-btn" onClick={() => setTheme(next)} aria-label={label} title={label}>
+      <Icon size={16} aria-hidden="true" />
     </button>
   );
 }

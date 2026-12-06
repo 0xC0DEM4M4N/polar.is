@@ -1,4 +1,5 @@
 import { getKV } from "@/lib/kv";
+import { routing } from "@/lib/i18n/routing";
 
 const POLAR_TOKEN_URL = "https://polarremote.com/v2/oauth2/token";
 
@@ -106,8 +107,8 @@ export async function GET(request: Request) {
   }
 
   const stateKey = `state:${state}`;
-  const stateValid = await kv.get(stateKey);
-  if (!stateValid) {
+  const storedLocale = await kv.get(stateKey);
+  if (!storedLocale) {
     const isDev = isLocalhost(request.url);
     return new Response(
       `<!DOCTYPE html>
@@ -121,13 +122,17 @@ p{margin:0 0 16px;color:rgba(255,255,255,0.55);font-size:14px;line-height:1.5}
 </style></head><body>
 <div class="card"><h1>Invalid or expired state</h1>
 <p>The OAuth state token is missing or has expired.</p>
-${isDev ? '<p><strong>Running locally?</strong> Make sure your Polar app redirect URI includes:</p><div class="code">http://localhost:3001/en-gb/api/auth/callback</div>' : ''}
-<a class="btn" href="/en-gb/dashboard">Back to Dashboard</a>
+${isDev ? '<p><strong>Running locally?</strong> Make sure your Polar app redirect URI includes:</p><div class="code">http://localhost:3001/api/auth/callback</div>' : ''}
+<a class="btn" href="/${routing.defaultLocale}/dashboard">Back to Dashboard</a>
 </div></body></html>`,
       { status: 403, headers: { "Content-Type": "text/html" } }
     );
   }
   await kv.delete(stateKey);
+
+  const locale = routing.locales.includes(storedLocale as (typeof routing.locales)[number])
+    ? storedLocale
+    : routing.defaultLocale;
 
   try {
     const tokenData = await exchangeCode(code, {
@@ -185,7 +190,7 @@ ${isDev ? '<p><strong>Running locally?</strong> Make sure your Polar app redirec
     return new Response(null, {
       status: 302,
       headers: {
-        Location: "/en-gb/dashboard",
+        Location: `/${locale}/dashboard`,
         "Set-Cookie": cookieStr("polar_session", sessionId, {
           httpOnly: true,
           secure: !isLocalhost(request.url),

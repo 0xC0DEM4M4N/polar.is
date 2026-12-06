@@ -3,6 +3,8 @@ export interface UserProfile {
   avatar: string;
   colorFrom: string;
   colorTo: string;
+  heightCm?: number;
+  targetWeightKg?: number;
   userId?: string;
   createdAt?: string;
   updatedAt?: string;

@@ -20,11 +20,19 @@ service = "polaris-next"
 # pattern = "your-custom-domain.com/*"
 # custom_domain = true
 
-# KV namespace for sessions
+# KV namespace for sessions — dedicated to this app (previously shared with
+# the older vanilla dashboard's Worker, which pointed at the same namespace
+# id and risked one app's writes/deletes colliding with the other's).
 [[kv_namespaces]]
 binding = "POLAR_SESSIONS"
-id = "1f10cde899c847bcae5048beb3a29e0d"
+id = "c1d8699c4b98419c97e21c2e683e0f3c"
 
 [vars]
 POLAR_CLIENT_ID = "9eab5c3c-33ae-41c0-a029-8f844033e8a3"
 REDIRECT_URI = "https://polaris-next.hmr0001.workers.dev/api/auth/callback"
+
+# Workers AI — used to turn this week's already-computed HRV/sleep/activity
+# deltas into a plain-language summary. The numbers themselves are computed
+# in code, not by the model, so it can't hallucinate a stat that isn't real.
+[ai]
+binding = "AI"

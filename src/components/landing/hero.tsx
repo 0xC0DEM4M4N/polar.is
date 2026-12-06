@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/lib/i18n/navigation";
 
 export function Hero() {
   const t = useTranslations("landing.hero");
@@ -18,7 +18,7 @@ export function Hero() {
         <div className="w-1.5 h-1.5 rounded-full bg-mint" />
         {t("badge")}
       </div>
-      <h1 className="font-serif text-5xl font-bold leading-[1.1] tracking-tight mb-5 max-w-[520px]">
+      <h1 className="font-display text-5xl font-bold leading-[1.1] tracking-tight mb-5 max-w-[520px]">
         Your training data. <em className="text-mint not-italic">Finally</em> clear.
       </h1>
       <p className="text-base leading-relaxed max-w-[420px] mb-8 font-light" style={{ color: "var(--text-dim)" }}>
@@ -49,7 +49,7 @@ export function Hero() {
         }}
       >
         <div className="flex justify-between items-center mb-4">
-          <span className="font-serif text-[15px]" style={{ color: "var(--text)" }}>
+          <span className="font-display text-[15px]" style={{ color: "var(--text)" }}>
             polar<span className="text-mint">.</span>
             <span className="opacity-35">is</span>
           </span>
@@ -78,21 +78,21 @@ export function Hero() {
               <polyline
                 points="0,30 60,30 100,8 130,40 160,14 190,26 220,10 310,10 370,20 460,20 520,16 580,16"
                 fill="none"
-                stroke="#5DCAA5"
+                stroke="#12B3A0"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <circle cx="100" cy="8" r="4" fill="#5DCAA5" />
+              <circle cx="100" cy="8" r="4" fill="#12B3A0" />
               <circle cx="160" cy="14" r="4" fill="#1D9E75" />
             </svg>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2 mb-3">
           {[
-            { color: "#5DCAA5", value: "62", label: "HRV ms" },
-            { color: "#378ADD", value: "7h 20m", label: "sleep" },
-            { color: "#EF9F27", value: "412", label: "load" },
+            { color: "#12B3A0", value: "62", label: "HRV ms" },
+            { color: "#7C5CFF", value: "7h 20m", label: "sleep" },
+            { color: "#FF7A1A", value: "412", label: "load" },
           ].map((m) => (
             <div
               key={m.label}
@@ -132,7 +132,7 @@ export function Hero() {
           </div>
           <span
             className="text-[10px] font-medium px-2 py-0.5 rounded-full"
-            style={{ background: "rgba(15, 110, 86, 0.4)", color: "#5DCAA5" }}
+            style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
           >
             zone 1
           </span>

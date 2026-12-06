@@ -42,15 +42,42 @@
       "heading": "Polar Flow vs polar.is",
       "description": "Ce que vous obtenez en allant au-delà du défaut",
       "items": [
-        { "from": "Score de sommeil = nombre unique", "to": "Corrélation avec charge d'entraînement, HRV, dette de récupération" },
-        { "from": "Recharge nocturne enfouie dans les menus", "to": "Briefing matinal avec anneau de readiness + recommandation" },
-        { "from": "Activité = graphique à barres de pas", "to": "Équilibre récupération vs activité avec suivi de dette" },
-        { "from": "Entraînements = événements isolés", "to": "Trajectoire de fitness sur des mois" },
-        { "from": "Zones FC = par entraînement uniquement", "to": "Distribution hebdomadaire sur toutes les activités" },
-        { "from": "Pas de concept de \"forme\"", "to": "Équilibre de stress d'entraînement (charge vs tolérance)" },
-        { "from": "Pas de tendances de phases de sommeil", "to": "Chronologie d'architecture de sommeil" },
-        { "from": "Pas d'insights narratifs", "to": "Moteur \"Pourquoi je me sens mal?\"" },
-        { "from": "Données 28 jours uniquement", "to": "Tendances historiques illimitées" }
+        {
+          "from": "Score de sommeil = nombre unique",
+          "to": "Corrélation avec charge d'entraînement, HRV, dette de récupération"
+        },
+        {
+          "from": "Recharge nocturne enfouie dans les menus",
+          "to": "Briefing matinal avec anneau de readiness + recommandation"
+        },
+        {
+          "from": "Activité = graphique à barres de pas",
+          "to": "Équilibre récupération vs activité avec suivi de dette"
+        },
+        {
+          "from": "Entraînements = événements isolés",
+          "to": "Trajectoire de fitness sur des mois"
+        },
+        {
+          "from": "Zones FC = par entraînement uniquement",
+          "to": "Distribution hebdomadaire sur toutes les activités"
+        },
+        {
+          "from": "Pas de concept de \"forme\"",
+          "to": "Équilibre de stress d'entraînement (charge vs tolérance)"
+        },
+        {
+          "from": "Pas de tendances de phases de sommeil",
+          "to": "Chronologie d'architecture de sommeil"
+        },
+        {
+          "from": "Pas d'insights narratifs",
+          "to": "Moteur \"Pourquoi je me sens mal?\""
+        },
+        {
+          "from": "Données 28 jours uniquement",
+          "to": "Tendances historiques illimitées"
+        }
       ]
     },
     "useCases": {
@@ -92,10 +119,6 @@
         "title": "\"Mon corps supporte-t-il les nuits?\"",
         "description": "Voyez comment les quarts de nuit détruisent votre récupération en données réelles. Suivez le déclin HRV et l'effondrement de la qualité de sommeil."
       }
-    },
-    "footer": {
-      "brand": "non affilié à Polar Electro Oy · polaris.app",
-      "uicons": "Uicons par Flaticon"
     }
   },
   "dashboard": {
@@ -126,19 +149,9 @@
       "contactText": "Pour les questions de confidentialité, contactez-nous via le tableau de bord.",
       "understand": "Je comprends"
     },
-    "tabs": {
-      "overview": "Aperçu",
-      "today": "Aujourd'hui",
-      "heartRate": "Fréquence Cardiaque",
-      "sleep": "Sommeil",
-      "activity": "Activité",
-      "recovery": "Récupération",
-      "insights": "Insights",
-      "compare": "Comparer"
-    },
     "period": "Période",
     "refresh": "Actualiser",
-    "synced": "SYNCHRONISÉ",
+    "synced": "Synchronisé",
     "noData": {
       "title": "Aucune donnée trouvée",
       "description": "Votre compte Polar n'a pas de données pour la période sélectionnée. Synchronisez votre montre avec l'app Polar Flow."
@@ -168,12 +181,308 @@
       "colors": "Couleurs",
       "disconnect": "Déconnecter",
       "deleteData": "Supprimer les données",
-      "deleteAccount": "Supprimer le compte"
+      "deleteAccount": "Supprimer le compte",
+      "profileHint": "L’apparence de votre nom et de votre avatar dans le tableau de bord.",
+      "colorFrom": "Couleur de départ",
+      "colorTo": "Couleur d’arrivée",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré.",
+      "saveFailed": "Impossible d’enregistrer vos paramètres. Réessayez.",
+      "account": "Connexion et données",
+      "accountHint": "Se déconnecter ferme votre session. Supprimer efface votre session et tout ce que polar.is conserve sur vous.",
+      "deleteConfirm": "Supprimer tout ce que polar.is conserve sur vous ? Cette action est irréversible. Vos données dans Polar Flow ne sont pas touchées.",
+      "deleteConfirmButton": "Oui, supprimer mes données",
+      "cancel": "Annuler",
+      "demoUnavailable": "Les paramètres ne sont pas disponibles en mode démo. Connectez-vous pour modifier votre profil.",
+      "signInRequired": "Connectez-vous pour modifier votre profil."
+    },
+    "nav": {
+      "label": "Sections du tableau de bord",
+      "menu": "Menu",
+      "open": "Ouvrir la navigation",
+      "close": "Fermer la navigation",
+      "skip": "Aller au contenu",
+      "groups": {
+        "summary": "Résumé",
+        "metrics": "Mesures",
+        "analysis": "Analyse",
+        "account": "Compte"
+      }
+    },
+    "sections": {
+      "overview": {
+        "label": "Aperçu",
+        "description": "L’essentiel de la période choisie, avec le résumé de la semaine."
+      },
+      "today": {
+        "label": "Aujourd’hui",
+        "description": "Une vue sur 24 heures : fréquence cardiaque, pas et sommeil."
+      },
+      "sleep": {
+        "label": "Sommeil",
+        "description": "Durée, score et architecture du sommeil, nuit après nuit."
+      },
+      "heartRate": {
+        "label": "Fréquence cardiaque",
+        "description": "Fréquence cardiaque continue, sa répartition et votre tendance au repos."
+      },
+      "recovery": {
+        "label": "Récupération",
+        "description": "VFC, charge SNA et Nightly Recharge sur la période."
+      },
+      "activity": {
+        "label": "Activité quotidienne",
+        "description": "Pas, calories actives et temps actif, jour après jour."
+      },
+      "body": {
+        "label": "Corps",
+        "description": "Le poids et les mesures que vous saisissez vous-même."
+      },
+      "insights": {
+        "label": "Insights",
+        "description": "Disponibilité, dette de récupération, zones et charge d’entraînement."
+      },
+      "trends": {
+        "label": "Tendances",
+        "description": "Comparez une période à la précédente."
+      },
+      "settings": {
+        "label": "Paramètres",
+        "description": "Votre profil, votre connexion Polar et vos données."
+      },
+      "activities": {
+        "label": "Activités",
+        "description": "Chaque séance de votre montre Polar, avec son analyse."
+      }
+    },
+    "lastNDays": "{count} derniers jours",
+    "customStart": "Début de la période personnalisée",
+    "customEnd": "Fin de la période personnalisée",
+    "checkingSession": "Vérification de la session…",
+    "account": {
+      "menu": "Menu du compte de {name}"
+    },
+    "briefing": {
+      "greeting": {
+        "morning": "Bonjour, {name}",
+        "afternoon": "Bon après-midi, {name}",
+        "evening": "Bonsoir, {name}"
+      },
+      "greetingAnon": {
+        "morning": "Bonjour",
+        "afternoon": "Bon après-midi",
+        "evening": "Bonsoir"
+      },
+      "readiness": "Disponibilité",
+      "band": {
+        "push": "Prêt à pousser",
+        "steady": "Journée régulière",
+        "easy": "Doucement aujourd’hui"
+      },
+      "hrvVsAvg": "Votre VFC est {pct} % {direction, select, above {au-dessus de} other {en dessous de}} votre moyenne sur {days} nuits.",
+      "hrvSame": "Votre VFC est pile dans votre moyenne sur {days} nuits.",
+      "slept": "Vous avez dormi {hours} h {minutes} min.",
+      "advice": {
+        "push": "Une bonne journée pour une séance intense.",
+        "steady": "Idéal pour un entraînement modéré et régulier.",
+        "easy": "Privilégiez le repos ou une activité douce."
+      },
+      "seeWhy": "Voir pourquoi",
+      "todayTimeline": "La journée en détail",
+      "vitals": {
+        "sleep": "Sommeil",
+        "hrv": "VFC",
+        "rhr": "Fréquence cardiaque au repos"
+      },
+      "week": {
+        "title": "Votre semaine",
+        "empty": "Le récit de votre semaine apparaît après quelques jours de synchronisation.",
+        "stripLabel": "Pas par jour, 7 derniers jours : {list}"
+      },
+      "highlights": {
+        "title": "Temps forts",
+        "empty": "Les temps forts apparaissent après quelques jours de données.",
+        "hrvBestRecent": {
+          "title": "Meilleure VFC depuis {days} nuits",
+          "sub": "{value} ms la nuit dernière"
+        },
+        "hrvBest": {
+          "title": "Meilleure VFC de la période : {value} ms",
+          "sub": "{date}"
+        },
+        "sleepStreak": {
+          "title": "{nights} nuits de plus de 7 heures d’affilée",
+          "sub": "Votre série de sommeil en cours"
+        },
+        "sleepNights": {
+          "title": "{count} nuits sur {total} de plus de 7 heures",
+          "sub": "Sur la période choisie"
+        },
+        "stepsBest": {
+          "title": "Meilleure journée : {value} pas",
+          "sub": "{date}"
+        },
+        "rhrLow": {
+          "title": "FC au repos la plus basse : {value} bpm",
+          "sub": "{date}"
+        }
+      },
+      "metrics": {
+        "title": "Vos mesures",
+        "sleepUnit": "h en moy.",
+        "heartRateUnit": "bpm au repos",
+        "recoveryUnit": "ms VFC",
+        "activityUnit": "pas/jour"
+      },
+      "recent": "Activités récentes",
+      "eyebrow": "{date} · Le point du matin"
     }
   },
   "auth": {
     "loggedIn": "Connecté",
     "loggedOut": "Déconnecté",
     "sessionExpired": "Session expirée"
+  },
+  "footer": {
+    "disclaimer": "non affilié à Polar Electro Oy",
+    "uicons": "Uicons par Flaticon",
+    "coffee": "Offrez-moi un café",
+    "coffeeLabel": "Offrez-moi un café (s’ouvre dans un nouvel onglet)"
+  },
+  "theme": {
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre",
+    "switch": "Thème : {current}. Passer en {next}"
+  },
+  "activities": {
+    "recent": "Activités récentes",
+    "seeAll": "Tout voir",
+    "filter": "Filtrer par sport",
+    "families": {
+      "all": "Tout",
+      "run": "Course",
+      "ride": "Vélo",
+      "swim": "Natation",
+      "walk": "Marche et rando",
+      "strength": "Renforcement",
+      "other": "Autre"
+    },
+    "totals": {
+      "sessions": "Séances",
+      "time": "Durée",
+      "distance": "Distance",
+      "load": "Charge d’entraînement",
+      "note": "Totaux des 30 derniers jours."
+    },
+    "monthSummary": "{count, plural, one {# activité} other {# activités}} · {km} km",
+    "showMore": "Afficher {count} de plus",
+    "demoNote": "Ce sont des séances d’exemple pour la démo.",
+    "empty": {
+      "title": "Aucune activité pour l’instant",
+      "body": "Les séances enregistrées sur votre montre Polar apparaissent ici une fois synchronisées avec Polar Flow. Polar partage les 30 derniers jours lors de la première connexion ; ensuite, polar.is conserve chaque séance qu’il reçoit."
+    },
+    "stats": {
+      "distance": "Distance",
+      "duration": "Durée",
+      "pace": "Allure moy.",
+      "speed": "Vitesse moy.",
+      "hrAvg": "FC moyenne",
+      "hrMax": "FC max",
+      "calories": "Calories",
+      "load": "Charge d’entraînement",
+      "runningIndex": "Running index"
+    },
+    "facts": {
+      "further": "{pct} % plus loin que d’habitude",
+      "shorter": "{pct} % plus court que d’habitude",
+      "longer": "{pct} % plus long que d’habitude",
+      "briefer": "Séance {pct} % plus courte que d’habitude",
+      "quicker": "{secPerUnit} s/{unit, select, km {km} other {100 m}} plus rapide que d’habitude",
+      "slower": "{secPerUnit} s/{unit, select, km {km} other {100 m}} plus lent que d’habitude",
+      "fasterSpeed": "{pct} % plus rapide que d’habitude",
+      "slowerSpeed": "{pct} % plus lent que d’habitude",
+      "hrLower": "FC {bpm} bpm plus basse que d’habitude",
+      "hrHigher": "FC {bpm} bpm plus haute que d’habitude",
+      "efficient": "{pct} % de vitesse en plus par battement",
+      "lessEfficient": "{pct} % de vitesse en moins par battement",
+      "harder": "{pct} % plus dur que d’habitude (charge)",
+      "easier": "{pct} % plus facile que d’habitude (charge)",
+      "longestIn": "La plus longue séance depuis {days} jours",
+      "fastestIn": "La plus rapide depuis {days} jours",
+      "negativeSplit": "Negative split : seconde moitié {pct} % plus rapide",
+      "fadedLate": "Seconde moitié {pct} % plus lente",
+      "drift": "{pct, select, 0 {FC stable (aucune dérive)} other {Dérive cardiaque de {pct} %}}",
+      "zoneMix": "Surtout en zone {zone} ({pct} %) · {easyPct} % facile"
+    },
+    "analysis": {
+      "title": "Votre séance",
+      "notEnough": "Encore quelques séances de ce sport et polar.is pourra comparer chacune à vos habitudes.",
+      "thinking": "Lecture de votre séance…",
+      "fallbackLead": "Par rapport à vos habitudes, voici ce qui ressort :",
+      "basis": "Comparé à vos {count} séances précédentes de ce sport sur les 90 derniers jours.",
+      "basisSession": "D’après les données de cette séance.",
+      "aiNote": "Rédigé par une IA à partir de ces chiffres."
+    },
+    "detail": {
+      "back": "Toutes les activités",
+      "loading": "Chargement du détail de la séance",
+      "metaTitle": "Activité",
+      "unavailable": "Le détail (fréquence cardiaque, allure, parcours) n’est pas disponible pour cette séance. Polar ne le partage que 30 jours après l’envoi ; polar.is le conserve ensuite pour chaque séance que vous ouvrez.",
+      "error": "Impossible de charger le détail depuis Polar. Réessayez dans une minute.",
+      "notFoundTitle": "Activité introuvable",
+      "notFoundBody": "Cette séance ne fait pas partie de vos activités synchronisées. Elle est peut-être plus ancienne que ce que polar.is a reçu, ou a été supprimée dans Polar Flow.",
+      "hrChart": "Fréquence cardiaque",
+      "hrChartSub": "Battements par minute pendant la séance",
+      "hrChartAria": "Fréquence cardiaque pendant la séance, moyenne {avg} bpm, maximum {max} bpm",
+      "paceChart": "Allure",
+      "paceChartSub": "Minutes par km, plus bas = plus rapide",
+      "paceChartAria": "Allure pendant la séance en minutes par kilomètre",
+      "speedChart": "Vitesse",
+      "speedChartSub": "Kilomètres par heure",
+      "speedChartAria": "Vitesse pendant la séance en kilomètres par heure",
+      "zones": "Zones cardiaques",
+      "zonesSub": "Temps passé dans chaque zone",
+      "zone": "Zone {n}",
+      "zonesRanges": "Plages (bpm) {list}",
+      "route": "Parcours",
+      "routeSub": "Votre trace GPS",
+      "routeAria": "Carte du parcours, du départ à l’arrivée",
+      "start": "Départ",
+      "finish": "Arrivée",
+      "splits": "Temps intermédiaires",
+      "splitsSub": "Allure et FC par kilomètre",
+      "splitsSubRide": "Vitesse et FC par tranche de 5 km",
+      "paceCol": "Allure",
+      "speedCol": "Vitesse",
+      "barCol": "Allure relative",
+      "hrCol": "bpm",
+      "fastest": "Le plus rapide",
+      "elevation": "Altitude",
+      "elevationSub": "Mètres au-dessus du niveau de la mer",
+      "elevationAria": "Profil d’altitude de la séance",
+      "colour": {
+        "label": "Colorer le parcours selon",
+        "plain": "Uni",
+        "pace": "Allure",
+        "speed": "Vitesse",
+        "hr": "Fréquence cardiaque",
+        "elevation": "Altitude",
+        "gradient": "Pente",
+        "low": "Minimum :",
+        "high": "Maximum :"
+      },
+      "routeAriaColoured": "Carte du parcours, colorée selon {by}, du départ à l’arrivée",
+      "privacyNote": "Premiers et derniers {m} m masqués pour votre vie privée",
+      "routeHidden": "Ce parcours est trop court pour être affiché une fois les 300 premiers et derniers mètres masqués.",
+      "routeHiddenSub": "Masqué pour votre vie privée"
+    }
+  },
+  "dailyActivity": {
+    "stepsTitle": "Pas quotidiens",
+    "stepsSub": "Objectif de 10 000 pas atteint {met} jours sur {total}",
+    "kcalTitle": "Calories actives",
+    "kcalSub": "kcal brûlées chaque jour"
   }
 }
