@@ -3,6 +3,7 @@ import { applyRoutePrivacy } from "@/lib/route-privacy";
 import { normalizeWorkoutDetail } from "@/lib/workouts";
 import { summarizeDetail, type SessionSummary } from "@/lib/session-summary";
 import { mergeRecharge, mergeSleep, type NightHistory } from "@/lib/night-history";
+import { simplifyRoute, type RouteLine } from "@/lib/route-overview";
 
 const POLAR_BASE = "https://www.polaraccesslink.com";
 
@@ -351,6 +352,9 @@ async function handleProxy(request: Request) {
   if (path === "/api/exercises" && request.method === "GET") {
     return handleExercises(session);
   }
+  if (path === "/api/route-overview" && request.method === "GET") {
+    return handleRouteOverview(session);
+  }
   if (path === "/api/exercise-summaries" && request.method === "GET") {
     return handleExerciseSummaries(session);
   }
@@ -440,4 +444,39 @@ async function saveNights(userId: string, path: string, data: unknown) {
   } catch {
     /* history is a nice-to-have; never fail the request over it */
   }
+}
+
+/**
+ * Every saved session's route, simplified, for the all-routes heatmap.
+ * Built from the details already saved in KV and cached until that set changes.
+ */
+async function handleRouteOverview(session: { token: string; userId: string | null }) {
+  if (!session.userId) return Response.json({ routes: [] });
+  const kv = getKV();
+  const prefix = `exercise-detail:${session.userId}:`;
+  const names: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = (await kv.list({ prefix, cursor })) as { keys: { name: string }[]; list_complete: boolean; cursor?: string };
+    names.push(...page.keys.map((k) => k.name));
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+
+  const cacheKey = `route-overview:${session.userId}`;
+  const cached = await kv.get(cacheKey);
+  const cachedData = cached ? (JSON.parse(cached) as { n: number; routes: RouteLine[] }) : null;
+  if (cachedData && cachedData.n === names.length) return Response.json({ routes: cachedData.routes });
+
+  const have = new Map((cachedData?.routes ?? []).map((r) => [r.id, r]));
+  const routes: RouteLine[] = [];
+  for (const name of names) {
+    const raw = await kv.get(name);
+    if (!raw) continue;
+    const d = normalizeWorkoutDetail(JSON.parse(raw));
+    if (!d) continue;
+    const line = have.get(d.id) ?? simplifyRoute(d);
+    if (line) routes.push(line);
+  }
+  await kv.put(cacheKey, JSON.stringify({ n: names.length, routes }));
+  return Response.json({ routes });
 }

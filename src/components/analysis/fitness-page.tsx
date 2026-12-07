@@ -7,6 +7,7 @@ import { useDashboard } from "@/components/dashboard/dashboard-context";
 import { LineChart } from "@/components/charts/line-chart";
 import { BarChart } from "@/components/charts/bar-chart";
 import { SyncNote } from "@/components/analysis/sync-note";
+import { FormCard } from "@/components/form/form-card";
 import { METRIC_COLORS, VOLT } from "@/lib/metric-colors";
 import { extractRecharge, extractSleep, getDays, getHRV, getSleepDuration } from "@/lib/data-extractors";
 import { generateDemoRecharge, generateDemoSleep } from "@/lib/demo-data";
@@ -119,6 +120,8 @@ export function FitnessPage() {
           )}
         </ChartCard>
       </div>
+
+      <FormCard />
 
       {/* Training balance */}
       <section aria-labelledby="balance-title" className="rounded-3xl p-5 sm:p-6" style={card}>

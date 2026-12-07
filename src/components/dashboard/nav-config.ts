@@ -4,6 +4,7 @@ import {
   Bed,
   CalendarRange,
   CalendarDays,
+  CalendarCheck,
   FlaskConical,
   ChartLine,
   Footprints,
@@ -11,7 +12,6 @@ import {
   LayoutDashboard,
   Scale,
   Settings,
-  Sparkles,
   TrendingUp,
   Wind,
   Trophy,
@@ -74,12 +74,12 @@ export const SECTIONS = [
   { id: "relax", slug: "relaxation", group: "metrics", icon: Wind, color: METRIC_COLORS.mind, usesPeriod: false },
 
   // Analysis: cross-metric views
-  { id: "insights", slug: "insights", group: "analysis", icon: Sparkles, usesPeriod: true },
   { id: "trends", slug: "trends", group: "analysis", icon: ChartLine, usesPeriod: true },
   { id: "fitness", slug: "fitness", group: "analysis", icon: TrendingUp, usesPeriod: false },
   { id: "hrv", slug: "hrv", group: "analysis", icon: FlaskConical, usesPeriod: false },
   { id: "records", slug: "records", group: "analysis", icon: Trophy, usesPeriod: false },
   { id: "recap", slug: "recap", group: "analysis", icon: CalendarRange, usesPeriod: false },
+  { id: "year", slug: "year", group: "analysis", icon: CalendarCheck, usesPeriod: false },
 
   // Account
   { id: "settings", slug: "settings", group: "account", icon: Settings, usesPeriod: false },

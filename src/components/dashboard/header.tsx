@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { Avatar } from "@/components/ui/avatar";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, LogOut, Menu, Settings } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -62,9 +63,6 @@ export function DashboardHeader({ onOpenNav, navOpen }: DashboardHeaderProps) {
 
   const showUser = isLoggedIn || isDemo;
   const name = profile?.name || "Polar User";
-  const initial = name.charAt(0).toUpperCase();
-  const colorFrom = profile?.colorFrom || "#C6F432";
-  const colorTo = profile?.colorTo || "#C6F432";
   const itemClass = "menu-item flex w-full items-center gap-2 text-left px-4 min-h-[36px] text-xs cursor-pointer no-underline";
 
   return (
@@ -117,13 +115,7 @@ export function DashboardHeader({ onOpenNav, navOpen }: DashboardHeaderProps) {
               className="press flex items-center gap-2 text-[13px] font-semibold rounded-full p-1 sm:pr-3.5 min-h-[40px] cursor-pointer"
               style={{ color: "var(--text)", border: "1px solid var(--border)", background: "transparent" }}
             >
-              <span
-                aria-hidden="true"
-                className="w-8 h-8 rounded-full flex items-center justify-center font-display text-[13px] text-dark"
-                style={{ background: `linear-gradient(135deg, ${colorFrom}, ${colorTo})` }}
-              >
-                {initial}
-              </span>
+              <Avatar profile={profile} size={32} />
               <span className="hidden sm:inline">{name}</span>
               <ChevronDown size={12} aria-hidden="true" />
             </button>

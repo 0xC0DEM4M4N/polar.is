@@ -18,7 +18,7 @@ export interface NightRecord {
 }
 export type NightHistory = Record<string, NightRecord>;
 
-const MAX_NIGHTS = 400;
+const MAX_NIGHTS = 4000;
 
 function recharges(data: unknown): RechargeNight[] {
   const d = data as { recharges?: RechargeNight[]; nightly_recharges?: RechargeNight[] } | null;

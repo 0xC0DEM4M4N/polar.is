@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft, GitCompare, Sparkles } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
 import { useDashboard } from "@/components/dashboard/dashboard-context";
 import { LineChart } from "@/components/charts/line-chart";
@@ -76,6 +76,14 @@ export function ActivityDetail({ id }: { id: string }) {
           </p>
           <h1 className="font-display text-[32px] sm:text-[42px]" style={{ color: "var(--text)" }}>{label}</h1>
         </div>
+        <Link
+          href={`/dashboard/activities/${encodeURIComponent(workout.id)}/compare`}
+          className="press ml-auto inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full text-[14px] font-semibold no-underline shrink-0"
+          style={{ border: "1px solid var(--border)", color: "var(--text)" }}
+        >
+          <GitCompare size={16} aria-hidden="true" />
+          {t("detail.compare")}
+        </Link>
       </div>
 
       <KeyStats w={workout} />

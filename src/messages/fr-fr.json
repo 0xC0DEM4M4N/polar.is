@@ -187,7 +187,7 @@
       "colorTo": "Couleur d’arrivée",
       "save": "Enregistrer",
       "saving": "Enregistrement…",
-      "saved": "Enregistré.",
+      "saved": "Profil enregistré.",
       "saveFailed": "Impossible d’enregistrer vos paramètres. Réessayez.",
       "account": "Connexion et données",
       "accountHint": "Se déconnecter ferme votre session. Supprimer efface votre session et tout ce que polar.is conserve sur vous.",
@@ -195,7 +195,29 @@
       "deleteConfirmButton": "Oui, supprimer mes données",
       "cancel": "Annuler",
       "demoUnavailable": "Les paramètres du profil ne sont pas disponibles en mode démo. Connectez-vous pour modifier votre profil.",
-      "signInRequired": "Connectez-vous pour modifier votre profil."
+      "signInRequired": "Connectez-vous pour modifier votre profil.",
+      "avatarOption": {
+        "initial": "Votre initiale",
+        "photo": "Votre photo",
+        "run": "Chaussure",
+        "ride": "Vélo",
+        "swim": "Vagues",
+        "hike": "Montagne",
+        "strength": "Haltère",
+        "yoga": "Yoga",
+        "heart": "Cœur",
+        "flame": "Flamme",
+        "bolt": "Éclair",
+        "sun": "Soleil",
+        "moon": "Lune",
+        "leaf": "Feuille",
+        "spark": "Étincelles"
+      },
+      "uploadPhoto": "Importer une photo",
+      "uploading": "Envoi…",
+      "uploadFailed": "Impossible d’envoyer la photo. Essayez un JPEG ou PNG.",
+      "photoHint": "Recadrée en carré et gardée privée.",
+      "photoUploaded": "Photo importée."
     },
     "nav": {
       "label": "Sections du tableau de bord",
@@ -239,13 +261,9 @@
         "label": "Corps",
         "description": "Le poids et les mesures que vous saisissez vous-même."
       },
-      "insights": {
-        "label": "Insights",
-        "description": "Disponibilité, dette de récupération, zones et charge d’entraînement."
-      },
       "trends": {
         "label": "Tendances",
-        "description": "Comparez une période à la précédente."
+        "description": "Votre évolution : cette période face à la précédente, votre normale ou l’an dernier."
       },
       "settings": {
         "label": "Paramètres",
@@ -274,6 +292,10 @@
       "relax": {
         "label": "Relaxation",
         "description": "Respiration, méditation et relaxation, et leur effet sur votre VFC."
+      },
+      "year": {
+        "label": "Année sportive",
+        "description": "Votre année en calendrier, vos totaux et une carte de chaleur de vos parcours."
       }
     },
     "lastNDays": "{count} derniers jours",
@@ -357,6 +379,17 @@
       },
       "recent": "Activités récentes",
       "eyebrow": "{date} · Le point du matin"
+    },
+    "hrvBaseline": {
+      "title": "VFC vs. votre normale",
+      "subHistory": "Zone ombrée : ±10 % de votre normale ({normal} ms, médiane des 28 dernières nuits)",
+      "subPeriod": "Zone ombrée : ±10 % de votre moyenne sur la période ({normal} ms)",
+      "subNone": "Aucune mesure de VFC sur la période",
+      "hrv": "VFC",
+      "normal": "Votre normale",
+      "upper": "Haut",
+      "lower": "Bas",
+      "aria": "VFC nocturne sur les {days} derniers jours, zone normale de {low} à {high} ms"
     }
   },
   "auth": {
@@ -496,7 +529,8 @@
       "routeAriaColoured": "Carte du parcours, colorée selon {by}, du départ à l’arrivée",
       "privacyNote": "Premiers et derniers {m} m masqués pour votre vie privée",
       "routeHidden": "Ce parcours est trop court pour être affiché une fois les 300 premiers et derniers mètres masqués.",
-      "routeHiddenSub": "Masqué pour votre vie privée"
+      "routeHiddenSub": "Masqué pour votre vie privée",
+      "compare": "Comparer"
     }
   },
   "dailyActivity": {
@@ -683,7 +717,8 @@
     "save": "Enregistrer",
     "remove": "Supprimer l’objectif",
     "saved": "Objectif enregistré.",
-    "saveFailed": "Impossible d’enregistrer l’objectif. Réessayez."
+    "saveFailed": "Impossible d’enregistrer l’objectif. Réessayez.",
+    "removed": "Objectif hebdomadaire supprimé."
   },
   "hrv": {
     "eyebrow": "Ce qui fait varier votre VFC",
@@ -796,7 +831,301 @@
       "keyLabel": "Clé",
       "keyOnce": "Copiez la clé maintenant : elle n’est affichée qu’une fois. La remplacer désactive l’ancienne.",
       "copy": "Copier {label}",
-      "error": "Impossible de créer la clé. Réessayez."
+      "error": "Impossible de créer la clé. Réessayez.",
+      "disconnected": "Health Connect déconnecté.",
+      "disconnectFailed": "Déconnexion impossible. Réessayez."
+    },
+    "removed": "Séance supprimée.",
+    "removeFailed": "Impossible de supprimer cette séance. Réessayez."
+  },
+  "form": {
+    "title": "Forme, fatigue & fraîcheur",
+    "sub": "D’après votre charge : forme de fond (42 jours), fatigue (7 jours) et fraîcheur du jour",
+    "fitness": "Forme",
+    "fatigue": "Fatigue",
+    "form": "Fraîcheur",
+    "aria": "Forme {fitness}, fatigue {fatigue}, fraîcheur {form}",
+    "empty": "Il faut quelques semaines de séances avec charge d’entraînement.",
+    "zone": {
+      "fresh": "Frais",
+      "neutral": "Équilibré",
+      "productive": "En progression",
+      "overreaching": "Très fatigué",
+      "unknown": "Pas encore assez d’historique"
+    },
+    "zoneBody": {
+      "fresh": "Vous êtes reposé : bon moment pour une séance dure ou une course ; trop longtemps ici, la forme baisse.",
+      "neutral": "Entraînement et récupération sont équilibrés.",
+      "productive": "La fatigue dépasse la forme : c’est ainsi qu’on progresse. Gardez les jours faciles faciles.",
+      "overreaching": "La fatigue dépasse nettement la forme. Quelques jours plus faciles vous aideront à assimiler.",
+      "unknown": "La fraîcheur demande environ trois semaines de charge pour être fiable."
+    },
+    "how": "Forme et fatigue sont des moyennes de la charge quotidienne Polar sur 42 et 7 jours. La fraîcheur est la forme de la veille moins la fatigue."
+  },
+  "advice": {
+    "eyebrow": "Suggestion du jour",
+    "more": "Comment c’est calculé →",
+    "advice": {
+      "hard": "Bon jour pour une séance dure",
+      "steady": "Journée modérée",
+      "easy": "Restez facile aujourd’hui",
+      "rest": "Repos ou très facile aujourd’hui"
+    },
+    "reason": {
+      "illness": "Signes que votre corps lutte contre quelque chose",
+      "hrvLow": "VFC {pct} % sous la normale",
+      "hrvHigh": "VFC {pct} % au-dessus de la normale",
+      "hrvNormal": "VFC proche de la normale",
+      "formFresh": "Vous êtes frais",
+      "formTired": "Fatigue en hausse",
+      "formVeryTired": "Très fatigué par l’entraînement récent",
+      "formOk": "Entraînement et récupération équilibrés"
+    },
+    "illness": {
+      "title": "Votre corps lutte peut-être contre quelque chose",
+      "body": "Ces deux dernières nuits, votre fréquence cardiaque au repos était {rhr} bpm au-dessus de l’habitude, avec une VFC {hrv} % plus basse et une respiration {br} resp./min plus rapide. Pensez à vous reposer aujourd’hui.",
+      "note": "C’est une tendance dans vos données, pas un diagnostic. Si vous ne vous sentez pas bien, prenez soin de vous.",
+      "dismiss": "Masquer pour aujourd’hui"
     }
+  },
+  "year": {
+    "year": "Année",
+    "inSport": "{year} en sport",
+    "sessions": "Séances",
+    "distance": "Distance",
+    "time": "Durée",
+    "activeDays": "Jours actifs",
+    "lifetime": "Au total dans polar.is : {sessions} séances, {km} km, {hours} heures.",
+    "empty": "Votre année apparaît dès que vous avez des activités.",
+    "bySport": "Par sport",
+    "sportLine": "{sessions} séances · {km} km · {hours} h",
+    "calendarTitle": "Chaque jour de l’année",
+    "calendarSub": "Chaque case est un jour, plus vive quand la charge est plus forte",
+    "calendarAria": "Calendrier d’entraînement {year}",
+    "dayLabel": "{date} : {n, plural, one {# séance} other {# séances}}, {min} min",
+    "dayRest": "{date} : repos",
+    "less": "Moins",
+    "more": "Plus",
+    "heatTitle": "Votre carte de chaleur",
+    "heatSub": "Tous vos parcours de l’année sur une carte ; plus c’est vif, plus vous y êtes passé",
+    "heatLoading": "Chargement des parcours…",
+    "heatEmpty": "Pas encore de parcours cette année. Les séances GPS apparaissent une fois leur détail synchronisé.",
+    "heatAria": "{n} parcours de {year} sur une carte",
+    "heatNote": "{n, plural, one {# parcours} other {# parcours}}, sans les 300 premiers et derniers mètres (zones de confidentialité).",
+    "heatLink": "Voir toutes les activités →"
+  },
+  "compare": {
+    "metaTitle": "Comparer des activités",
+    "back": "Retour à l’activité",
+    "title": "Comparer deux séances",
+    "this": "Cette séance",
+    "other": "Autre séance",
+    "with": "Comparer avec",
+    "choose": "Choisir une séance…",
+    "sameRoute": "Même parcours",
+    "sameSport": "Autres séances : {sport}",
+    "loading": "Chargement des deux séances",
+    "noDetail": "Les données détaillées manquent pour l’une des séances : seuls les totaux sont comparés.",
+    "noDistance": "Ces séances n’ont pas de distance à aligner.",
+    "tableCaption": "Totaux des deux séances et écart",
+    "difference": "Écart",
+    "same": "Identique",
+    "paceTitle": "Allure selon la distance",
+    "paceSub": "Minutes par km, alignées sur la distance",
+    "speedTitle": "Vitesse selon la distance",
+    "speedSub": "km/h, alignés sur la distance",
+    "paceAria": "Allure des deux séances selon la distance",
+    "hrTitle": "Fréquence cardiaque selon la distance",
+    "hrSub": "Battements par minute, alignés sur la distance",
+    "hrAria": "Fréquence cardiaque des deux séances selon la distance"
+  },
+  "email": {
+    "title": "E-mail récapitulatif hebdomadaire",
+    "hint": "Chaque dimanche soir : entraînement, VFC, sommeil et relaxation de la semaine, comparés à la semaine précédente.",
+    "address": "Envoyer à",
+    "verifyNote": "Cette adresse doit être vérifiée dans Cloudflare Email Routing pour hannahredmond.co.uk.",
+    "toggle": "M’envoyer un e-mail chaque dimanche",
+    "save": "Enregistrer",
+    "test": "M’en envoyer un maintenant",
+    "on": "Enregistré. Premier e-mail dimanche.",
+    "off": "Enregistré. Les e-mails sont désactivés.",
+    "invalid": "Entrez une adresse e-mail valide.",
+    "testSent": "Envoyé à {email}. Vérifiez votre boîte (et les spams).",
+    "testLocal": "Les e-mails de test ne fonctionnent que sur le site déployé.",
+    "testFailed": "Envoi impossible : {reason}"
+  },
+  "import": {
+    "title": "Importer votre historique Polar",
+    "hint": "L’API Polar ne partage qu’environ le dernier mois. Votre export contient tout : records, tendances et analyse VFC peuvent remonter des années.",
+    "step1": "Connectez-vous sur",
+    "step2": "Choisissez Télécharger vos données, puis Télécharger. Polar vous écrit quand le ZIP est prêt.",
+    "step3": "Choisissez ce fichier ZIP ici. Il est décompressé sur cet appareil ; seuls des résumés compacts sont envoyés.",
+    "newTab": "(nouvel onglet)",
+    "choose": "Choisir le fichier ZIP",
+    "reading": "Lecture de l’export… {done} sur {total} fichiers",
+    "uploading": "Import… {done} sur {total}",
+    "foundTitle": "Voici le contenu de votre export :",
+    "foundSessions": "{n, plural, one {# séance} other {# séances}}",
+    "range": "({from} à {to})",
+    "foundRoutes": "{n, plural, one {# avec parcours} other {# avec parcours}} (zones de confidentialité appliquées)",
+    "foundNights": "{n, plural, one {# nuit} other {# nuits}} de sommeil ou de VFC",
+    "foundAlready": "{n, plural, one {# séance déjà présente sera ignorée} other {# séances déjà présentes seront ignorées}}",
+    "foundUnknown": "{n, plural, one {# fichier non reconnu} other {# fichiers non reconnus}} (ex. {examples})",
+    "foundFailed": "{n, plural, one {# fichier illisible} other {# fichiers illisibles}}",
+    "import": "Importer",
+    "cancel": "Annuler",
+    "privacy": "Les séances importées gardent les totaux, meilleurs efforts et un parcours simplifié, pas les données seconde par seconde.",
+    "done": "{added, plural, one {# séance importée} other {# séances importées}} et {nights, plural, one {# nuit} other {# nuits}}.",
+    "have": "{n, plural, one {# séance importée} other {# séances importées}} dans polar.is.",
+    "remove": "Supprimer les séances importées ({n})",
+    "removeConfirm": "Supprimer toutes les séances importées de votre export Polar ? Les nuits déjà fusionnées restent.",
+    "notZip": "Ce fichier n’est pas un ZIP. Choisissez le fichier envoyé par Polar.",
+    "readFailed": "Impossible de lire ce ZIP. Téléchargez-le à nouveau.",
+    "uploadFailed": "L’import s’est arrêté. Réessayez : les séances déjà importées ne seront pas dupliquées.",
+    "foundSkipped": "{n, plural, one {# fichier ignoré} other {# fichiers ignorés}} que polar.is n’utilise pas encore (pas quotidiens, FC 24/7, tests)",
+    "removed": "Séances importées supprimées.",
+    "removeFailed": "Impossible de supprimer les séances importées. Réessayez."
+  },
+  "trends": {
+    "compareWith": "Comparer avec",
+    "compare": {
+      "previous": "Les {n} jours précédents",
+      "normal": "Votre normale (90 jours)",
+      "lastYear": "Même période l’an dernier"
+    },
+    "compareShort": {
+      "previous": "vs les {n} jours précédents",
+      "normal": "vs votre normale",
+      "lastYear": "vs l’an dernier"
+    },
+    "compareTwo": "Comparer deux mesures",
+    "customise": "Personnaliser",
+    "close": "Fermer",
+    "shape": "Votre profil",
+    "savedViews": "Vues",
+    "views": {
+      "allRound": "Global",
+      "recovery": "Récupération",
+      "training": "Entraînement"
+    },
+    "viewName": "Nommer cette vue",
+    "saveView": "Enregistrer la vue",
+    "spokes": "Axes",
+    "spokesCount": "{n} choisis · idéal entre 3 et 10",
+    "noData": "pas encore de données",
+    "onRadar": "Afficher aussi sur le radar",
+    "onRadarHint": "Ces jours-ci et votre normale (cercle pointillé) sont toujours affichés.",
+    "overlay": {
+      "showPrevious": "La période précédente",
+      "showLastYear": "Même période l’an dernier"
+    },
+    "groups": {
+      "sleep": "Sommeil",
+      "recovery": "Récupération",
+      "activity": "Activité",
+      "training": "Entraînement",
+      "mind": "Esprit",
+      "body": "Corps"
+    },
+    "metrics": {
+      "sleepH": "Sommeil",
+      "sleepScore": "Score de sommeil",
+      "hrv": "VFC",
+      "rhr": "FC au repos",
+      "recharge": "Recharge",
+      "breathing": "Respiration",
+      "steps": "Pas",
+      "activeMin": "Temps actif",
+      "calories": "Calories actives",
+      "load": "Charge",
+      "sessions": "Séances",
+      "distance": "Distance",
+      "runningIndex": "Running Index",
+      "relax": "Relaxation",
+      "weight": "Poids"
+    },
+    "legend": {
+      "current": "Ces {n} jours",
+      "previous": "La période précédente",
+      "lastYear": "L’an dernier",
+      "normal": "Votre normale (100 %)"
+    },
+    "radarAria": "Radar de vos mesures par rapport à votre normale. Chaque libellé est un bouton : choisissez-en deux pour les comparer plus bas.",
+    "pickSpoke": "{metric} : choisir pour comparer",
+    "pickOneMore": "{metric} choisi. Choisissez un autre axe pour comparer.",
+    "tip": "Astuce : cliquez sur deux axes pour les comparer jour par jour, juste en dessous.",
+    "radarNote": "Chaque axe est rapporté à votre normale (les 90 jours avant la période) : le cercle pointillé est une période typique pour vous. Plus loin = mieux que d’habitude : pour la FC au repos et la respiration, plus bas ; pour le poids, plus proche de votre objectif.",
+    "needThree": "Choisissez au moins 3 axes dans Personnaliser pour afficher le radar.",
+    "biggest": "Plus gros changements",
+    "noChanges": "Pas encore assez de données sur les deux périodes.",
+    "perWeek": "{unit} /sem.",
+    "targetKg": "objectif {kg} kg",
+    "tone": {
+      "good": "Mieux :",
+      "bad": "Moins bien :",
+      "neutral": "Stable :"
+    },
+    "changesNote": "Moyennes des jours terminés ; aujourd’hui compte une fois fini. Entraînement et relaxation par semaine.",
+    "exTitle": "Une chose en influence-t-elle une autre ?",
+    "exSub": "Deux de vos mesures, jour par jour. Cliquez sur deux axes du radar pour les choisir.",
+    "exThis": "Ceci",
+    "exAgainst": "Face à",
+    "exOver": "Sur",
+    "lastDays": "{n} derniers jours",
+    "exLag": "Comparer avec {y} le lendemain (idéal pour l’entraînement, les pas ou la relaxation face au sommeil ou à la récupération)",
+    "nextDay": "lendemain",
+    "exEachDay": "Chaque jour",
+    "exEachDaySub": "Un point par jour. Pointillés : la tendance générale, s’il y en a une.",
+    "exScatterAria": "{n} jours de {x} face à {y}",
+    "exWhat": "Ce que ça montre",
+    "exDays": "Jours comparés",
+    "exR": "Corrélation (r)",
+    "strength": {
+      "strong": "Un lien fort chez vous",
+      "moderate": "Un lien net chez vous",
+      "weak": "Un lien faible",
+      "none": "Pas de lien clair"
+    },
+    "exFound": "Les jours avec plus de {x}, votre {y} {when, select, next {du lendemain } other {}}avait tendance à être plus {dir, select, higher {élevé} other {bas}} : environ {amount} {unit} {per}.",
+    "perUnit": "pour {k} {unit} de plus",
+    "exNone": "Ces deux mesures n’évoluent pas ensemble de façon régulière sur cette période.",
+    "exTooFew": "Seulement {n} jours ont les deux : trop peu pour conclure. Essayez une période plus longue.",
+    "exNote": "Une tendance dans vos données, pas une preuve de cause.",
+    "exOverTime": "Dans le temps",
+    "exOverTimeSub": "Chaque courbe en % de sa propre moyenne, pour tenir sur une seule échelle.",
+    "exTimeAria": "{x} et {y} sur les {n} derniers jours",
+    "ai": {
+      "eyebrow": "Résumé IA",
+      "eyebrowDone": "Ces {n} jours · rédigé par une IA à partir de vos chiffres",
+      "prompt": "Ces {n} jours en quelques mots ?",
+      "promptBody": "L’IA lit seulement les chiffres de cette page et rédige un court résumé. Il est enregistré : revenir sur la même période ne le réécrit pas.",
+      "button": "Résumer ces {n} jours",
+      "loading": "Lecture de vos chiffres…",
+      "written": "Rédigé à {time}",
+      "rewrite": "Réécrire",
+      "note": "Rédigé par une IA à partir de vos chiffres. Pas un avis médical.",
+      "askLabel": "Une question sur ces {n} jours",
+      "askPlaceholder": "ex. Pourquoi ma VFC était plus basse ?",
+      "thinking": "Réflexion…",
+      "examples": {
+        "q1": "Est-ce que j’en fais trop ?",
+        "q2": "Qu’est-ce qui aiderait ma récupération ?"
+      },
+      "reason": {
+        "no-binding": "Les résumés IA fonctionnent sur le site déployé, pas en développement local.",
+        "rate-limited": "Le quota IA gratuit est épuisé pour aujourd’hui. Réessayez demain.",
+        "not-enough-data": "Pas encore assez de données sur cette période.",
+        "error": "Impossible de rédiger un résumé pour l’instant. Réessayez."
+      }
+    },
+    "viewSaved": "Vue « {name} » enregistrée."
+  },
+  "toast": {
+    "dismiss": "Fermer",
+    "bodySaved": "Données corporelles enregistrées.",
+    "weightLogged": "Poids enregistré : {kg} kg.",
+    "weightRemoved": "Pesée supprimée.",
+    "saveFailed": "Enregistrement impossible. Réessayez.",
+    "removeFailed": "Suppression impossible. Réessayez."
   }
 }

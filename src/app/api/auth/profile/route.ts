@@ -99,7 +99,13 @@ export async function POST(request: Request) {
 
     const profile = {
       name: body.name !== undefined ? body.name.trim().slice(0, 50) || "Polar User" : (existing.name as string) || "Polar User",
-      avatar: body.avatar !== undefined ? firstGraphemes(body.avatar.trim(), 1) || "🧑" : (existing.avatar as string) || "🧑",
+      avatar:
+        body.avatar !== undefined
+          ? /^(preset:[a-z]{2,12}|photo|initial)$/.test(body.avatar)
+            ? body.avatar
+            : firstGraphemes(body.avatar.trim(), 1) || "initial"
+          : (existing.avatar as string) || "initial",
+      photoVersion: existing.photoVersion as number | undefined,
       colorFrom: body.colorFrom !== undefined ? body.colorFrom.trim().slice(0, 7) || "#5DCAA5" : (existing.colorFrom as string) || "#5DCAA5",
       colorTo: body.colorTo !== undefined ? body.colorTo.trim().slice(0, 7) || "#1D9E75" : (existing.colorTo as string) || "#1D9E75",
       heightCm,

@@ -1,9 +1,14 @@
 "use client";
 
 import { useState, useEffect, useId } from "react";
+import { useToast } from "@/components/ui/toast";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/providers/auth-provider";
 import { GoalForm } from "@/components/goals/goal-form";
+import { WeeklyEmailForm } from "@/components/email/weekly-email-form";
+import { ImportCard } from "@/components/import/import-card";
+import { Avatar, AVATAR_PRESETS } from "@/components/ui/avatar";
+import type { UserProfile } from "@/types/profile";
 
 const card = { background: "var(--surface)", border: "1px solid var(--border)" };
 const field = { background: "var(--surface-light)", border: "1px solid var(--border)", color: "var(--text)" };
@@ -31,6 +36,8 @@ export function SettingsSection() {
     <div className="grid gap-5 max-w-[680px]">
       <GoalForm />
       <ProfileForm />
+      <WeeklyEmailForm />
+      <ImportCard />
       <AccountCard />
     </div>
   );
@@ -41,12 +48,11 @@ function ProfileForm() {
   const t = useTranslations("dashboard.settings");
   const ids = useId();
   const [name, setName] = useState(profile?.name || "");
-  const [avatar, setAvatar] = useState(profile?.avatar || "🧑");
+  const [avatar, setAvatar] = useState(profile?.avatar || "initial");
   const [colorFrom, setColorFrom] = useState(profile?.colorFrom || "#C6F432");
   const [colorTo, setColorTo] = useState(profile?.colorTo || "#1D9E75");
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [error, setError] = useState("");
+  const toast = useToast();
 
   // The profile arrives after the first render (the /api/auth/status check
   // hasn't resolved yet at mount), so the useState initialisers above miss
@@ -54,7 +60,7 @@ function ProfileForm() {
   useEffect(() => {
     if (!profile) return;
     setName(profile.name || "");
-    setAvatar(profile.avatar || "🧑");
+    setAvatar(profile.avatar || "initial");
     setColorFrom(profile.colorFrom || "#C6F432");
     setColorTo(profile.colorTo || "#1D9E75");
   }, [profile]);
@@ -62,8 +68,6 @@ function ProfileForm() {
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    setError("");
-    setSaved(false);
     try {
       const res = await fetch("/api/auth/profile", {
         method: "POST",
@@ -72,9 +76,9 @@ function ProfileForm() {
       });
       if (!res.ok) throw new Error("Failed to save");
       await refreshProfile();
-      setSaved(true);
+      toast({ text: t("saved") });
     } catch {
-      setError(t("saveFailed"));
+      toast({ text: t("saveFailed"), tone: "error" });
     } finally {
       setSaving(false);
     }
@@ -102,18 +106,15 @@ function ProfileForm() {
           />
         </div>
 
-        <div>
-          <label htmlFor={`${ids}-avatar`} className={labelClass} style={{ color: "var(--text-muted)" }}>{t("avatar")}</label>
-          <input
-            id={`${ids}-avatar`}
-            type="text"
-            value={avatar}
-            onChange={(e) => setAvatar(e.target.value)}
-            maxLength={8}
-            className="w-20 rounded-lg px-3 py-2 text-lg text-center"
-            style={field}
-          />
-        </div>
+        <AvatarPicker
+          value={avatar}
+          onChange={setAvatar}
+          profile={{ ...profile, name, colorFrom, colorTo }}
+          onUploaded={async () => {
+            setAvatar("photo");
+            await refreshProfile();
+          }}
+        />
 
         <div className="flex gap-6 items-end flex-wrap">
           <div>
@@ -124,26 +125,9 @@ function ProfileForm() {
             <label htmlFor={`${ids}-to`} className={labelClass} style={{ color: "var(--text-muted)" }}>{t("colorTo")}</label>
             <input id={`${ids}-to`} type="color" value={colorTo} onChange={(e) => setColorTo(e.target.value)} className="w-14 h-10 rounded-lg cursor-pointer" style={field} />
           </div>
-          <div
-            aria-hidden="true"
-            className="ml-auto w-10 h-10 rounded-full flex items-center justify-center font-display text-sm font-bold text-dark"
-            style={{ background: `linear-gradient(135deg, ${colorFrom}, ${colorTo})` }}
-          >
-            {name.charAt(0).toUpperCase() || "P"}
+          <div className="ml-auto">
+            <Avatar profile={{ ...profile, name, avatar, colorFrom, colorTo }} size={44} />
           </div>
-        </div>
-
-        <div aria-live="polite">
-          {error && (
-            <div className="rounded-lg px-4 py-3 text-xs" style={{ background: "var(--error-bg)", border: "1px solid var(--error-border)", color: "var(--error-text)" }}>
-              {error}
-            </div>
-          )}
-          {saved && (
-            <div className="rounded-lg px-4 py-3 text-xs" style={{ background: "rgba(93,202,165,0.12)", border: "1px solid rgba(93,202,165,0.3)", color: "var(--accent-text)" }}>
-              {t("saved")}
-            </div>
-          )}
         </div>
 
         <div className="flex justify-end">
@@ -209,5 +193,76 @@ function AccountCard() {
         )}
       </div>
     </section>
+  );
+}
+
+/** Square-crops and shrinks a photo to 256 px in the browser before upload. */
+async function resizePhoto(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const side = Math.min(bitmap.width, bitmap.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext("2d")!;
+  ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, 256, 256);
+  const webp = canvas.toDataURL("image/webp", 0.85);
+  return webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/jpeg", 0.85);
+}
+
+function AvatarPicker({ value, onChange, profile, onUploaded }: { value: string; onChange: (v: string) => void; profile: Partial<UserProfile>; onUploaded: () => Promise<void> }) {
+  const t = useTranslations("dashboard.settings");
+  const ids = useId();
+  const [uploading, setUploading] = useState(false);
+  const toast = useToast();
+  const options = ["initial", ...Object.keys(AVATAR_PRESETS).map((k) => `preset:${k}`), ...(profile.photoVersion ? ["photo"] : [])];
+  return (
+    <fieldset className="m-0 p-0 border-0">
+      <legend className={labelClass} style={{ color: "var(--text-muted)" }}>{t("avatar")}</legend>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("avatar")}>
+        {options.map((o) => (
+          <button
+            key={o}
+            type="button"
+            role="radio"
+            aria-checked={value === o}
+            aria-label={t(`avatarOption.${o === "initial" || o === "photo" ? o : o.slice(7)}`)}
+            onClick={() => onChange(o)}
+            className="rounded-full p-0.5 cursor-pointer"
+            style={{ outline: value === o ? "2.5px solid var(--accent-text)" : "2.5px solid transparent", outlineOffset: 1 }}
+          >
+            <Avatar profile={{ ...profile, avatar: o }} size={40} />
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 flex items-center gap-3 flex-wrap">
+        <label htmlFor={`${ids}-photo`} className="press inline-flex items-center min-h-[40px] px-4 rounded-full text-[13px] font-semibold cursor-pointer" style={{ border: "1px solid var(--border)", color: "var(--text)" }}>
+          {uploading ? t("uploading") : t("uploadPhoto")}
+        </label>
+        <input
+          id={`${ids}-photo`}
+          type="file"
+          accept="image/*"
+          className="sr-only"
+          disabled={uploading}
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (!file) return;
+            setUploading(true);
+            try {
+              const dataUrl = await resizePhoto(file);
+              const r = await fetch("/api/auth/avatar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dataUrl }) });
+              if (!r.ok) throw new Error();
+              await onUploaded();
+              toast({ text: t("photoUploaded") });
+            } catch {
+              toast({ text: t("uploadFailed"), tone: "error" });
+            } finally {
+              setUploading(false);
+            }
+          }}
+        />
+        <span className="text-[12px]" style={{ color: "var(--text-muted)" }}>{t("photoHint")}</span>
+      </div>
+    </fieldset>
   );
 }

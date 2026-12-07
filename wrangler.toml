@@ -1,5 +1,9 @@
 name = "polaris-next"
-main = ".open-next/worker.js"
+# worker.ts wraps OpenNext's generated worker to add the weekly email.
+main = "worker.ts"
+# Without this, wrangler adds __name() helpers that break scripts Next.js inlines
+# into the page (the theme script): "ReferenceError: __name is not defined".
+keep_names = false
 compatibility_date = "2025-04-01"
 compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 
@@ -38,3 +42,11 @@ REDIRECT_URI = "https://polaris.hannahredmond.co.uk/api/auth/callback"
 [ai]
 binding = "AI"
 
+# Weekly email: Sundays at 18:00 UTC (6pm UK in winter, 7pm in summer).
+[triggers]
+crons = ["0 18 * * SUN"]
+
+# Sending email to yourself through Cloudflare Email Routing. The "To"
+# address must be a verified destination in Email Routing for this domain.
+[[send_email]]
+name = "EMAIL"

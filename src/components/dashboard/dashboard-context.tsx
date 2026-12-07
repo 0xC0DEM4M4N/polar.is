@@ -9,6 +9,7 @@ import { normalizeWorkouts, type Workout } from "@/lib/workouts";
 import { generateDemoWorkoutsRaw } from "@/lib/demo-workouts";
 import { useSessionSummaries, type SummaryState } from "@/hooks/use-session-summaries";
 import { useMindful } from "@/hooks/use-mindful";
+import { useImported } from "@/hooks/use-imported";
 import { useNightHistory } from "@/hooks/use-night-history";
 import type { NightHistory } from "@/lib/night-history";
 
@@ -28,6 +29,8 @@ interface DashboardContextValue extends PolarData {
   mindful: ReturnType<typeof useMindful>;
   /** Nightly HRV and sleep, beyond Polar's ~28-day window where saved. */
   nightHistory: NightHistory;
+  /** Reload imported sessions after an import. */
+  refreshImported: () => Promise<void>;
 
   // Shared period, kept here (not per page) so it survives moving between
   // sections, just as it did when everything was one tabbed page.
@@ -77,12 +80,25 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     return getAvailableDateBounds(polar.sleep, polar.recharge, polar.activity);
   }, [isDemo, polar.sleep, polar.recharge, polar.activity, today]);
 
-  const workouts = useMemo(
+  const liveWorkouts = useMemo(
     () => normalizeWorkouts(isDemo ? generateDemoWorkoutsRaw() : polar.exercises),
     [isDemo, polar.exercises]
   );
+  const imported = useImported(isDemo, showDashboard);
+  // Imported history fills in behind what Polar's API returns (live data wins for the same session).
+  const workouts = useMemo(() => {
+    if (!imported.sessions.length) return liveWorkouts;
+    const seen = new Set(liveWorkouts.map((w) => w.startTime.slice(0, 16)));
+    const extra = imported.sessions.map((x) => x.w).filter((w) => !seen.has(w.startTime.slice(0, 16)));
+    return [...liveWorkouts, ...extra].sort((a, b) => b.startTime.localeCompare(a.startTime));
+  }, [liveWorkouts, imported.sessions]);
 
-  const { summaries, syncing: summariesSyncing } = useSessionSummaries(workouts, isDemo, showDashboard);
+  const { summaries: liveSummaries, syncing: summariesSyncing } = useSessionSummaries(liveWorkouts, isDemo, showDashboard);
+  const summaries = useMemo(() => {
+    const out: SummaryState["summaries"] = {};
+    for (const x of imported.sessions) if (x.s && x.w.detailId) out[x.w.detailId] = x.s;
+    return { ...out, ...liveSummaries };
+  }, [imported.sessions, liveSummaries]);
   const mindful = useMindful(isDemo, showDashboard, workouts);
   const nightHistory = useNightHistory(isDemo, showDashboard, polar.sleep, polar.recharge, workouts, mindful.sessions);
 
@@ -101,6 +117,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     summariesSyncing,
     mindful,
     nightHistory,
+    refreshImported: imported.refresh,
     range,
     rangeEnd,
     customFrom,

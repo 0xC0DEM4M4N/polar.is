@@ -6,6 +6,7 @@ import { ArrowRight, Footprints, HeartPulse, Medal, Moon, Flame } from "lucide-r
 import { NoDataBanner } from "@/components/ui/no-data-banner";
 import { RecentWorkouts } from "@/components/workouts/recent-workouts";
 import { GoalCard } from "@/components/goals/goal-card";
+import { TodayAdvice } from "@/components/form/today-advice";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useWeeklyDigest } from "@/components/dashboard/weekly-digest";
 import { getSection, sectionHref, type SectionId } from "@/components/dashboard/nav-config";
@@ -140,7 +141,7 @@ export function OverviewTab({ sleep, recharge, activity, cardioLoad, range, rang
           <div className="flex gap-2.5 mt-5 flex-wrap">
             <button
               type="button"
-              onClick={() => onNavigate("insights")}
+              onClick={() => onNavigate("recovery")}
               className="press inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full text-[15px] font-bold cursor-pointer"
               style={{ background: "#c6f432", color: "#16202a" }}
             >
@@ -162,6 +163,8 @@ export function OverviewTab({ sleep, recharge, activity, cardioLoad, range, rang
           <Vital label={t("vitals.rhr")} value={rhr || "—"} unit="bpm" color={METRIC_COLORS.heartRate} delta={weekOverWeekDelta(rhrTrend, false)} trend={rhrTrend} />
         </ul>
       </section>
+
+      <TodayAdvice />
 
       <GoalCard />
 

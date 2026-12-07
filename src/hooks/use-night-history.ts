@@ -29,7 +29,8 @@ export function useNightHistory(
   }, [enabled, isDemo]);
 
   return useMemo(() => {
-    if (isDemo) return demoNightHistory(workouts, mindful.filter((s) => s.source !== "polar"));
+    // Demo: a long synthetic history, with the demo's own recent nights on top so every page agrees.
+    if (isDemo) return mergeRecharge(mergeSleep(demoNightHistory(workouts, mindful.filter((s) => s.source !== "polar")), sleep), recharge);
     return mergeRecharge(mergeSleep(saved, sleep), recharge);
   }, [isDemo, saved, sleep, recharge, workouts, mindful]);
 }

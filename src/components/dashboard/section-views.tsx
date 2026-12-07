@@ -10,12 +10,12 @@ import { HeartRateTab } from "@/components/dashboard/heart-rate-tab";
 import { SleepTab } from "@/components/dashboard/sleep-tab";
 import { ActivityTab } from "@/components/dashboard/activity-tab";
 import { RecoveryTab } from "@/components/dashboard/recovery-tab";
-import { InsightsTab } from "@/components/dashboard/insights-tab";
-import { CompareTab } from "@/components/dashboard/compare-tab";
 import { BodyTab } from "@/components/dashboard/body-tab";
 import { SettingsSection } from "@/components/dashboard/settings-panel";
 import { ActivitiesList } from "@/components/workouts/activities-list";
 import { FitnessPage } from "@/components/analysis/fitness-page";
+import { TrendsPage } from "@/components/trends/trends-page";
+import { YearPage } from "@/components/analysis/year-page";
 import { HrvPage } from "@/components/analysis/hrv-page";
 import { RelaxPage } from "@/components/relax/relax-page";
 import { RecordsPage } from "@/components/analysis/records-page";
@@ -55,28 +55,9 @@ const SECTION_VIEWS: Record<SectionId, (ctx: Ctx) => ReactNode> = {
   recovery: (c) => <RecoveryTab recharge={c.recharge} range={c.range} rangeEnd={c.rangeEnd} isDemo={c.isDemo} />,
   activity: (c) => <ActivityTab activity={c.activity} range={c.range} rangeEnd={c.rangeEnd} isDemo={c.isDemo} />,
   body: (c) => <BodyTab isDemo={c.isDemo} />,
-  insights: (c) => (
-    <InsightsTab
-      sleep={c.sleep}
-      recharge={c.recharge}
-      activity={c.activity}
-      cardioLoad={c.cardioLoad}
-      range={c.range}
-      rangeEnd={c.rangeEnd}
-      isDemo={c.isDemo}
-    />
-  ),
-  trends: (c) => (
-    <CompareTab
-      sleep={c.sleep}
-      recharge={c.recharge}
-      activity={c.activity}
-      range={c.range}
-      rangeEnd={c.rangeEnd}
-      isDemo={c.isDemo}
-    />
-  ),
+  trends: (c) => <TrendsPage sleep={c.sleep} recharge={c.recharge} activity={c.activity} range={c.range} rangeEnd={c.rangeEnd} isDemo={c.isDemo} />,
   fitness: () => <FitnessPage />,
+  year: () => <YearPage />,
   hrv: () => <HrvPage />,
   relax: () => <RelaxPage />,
   records: () => <RecordsPage />,

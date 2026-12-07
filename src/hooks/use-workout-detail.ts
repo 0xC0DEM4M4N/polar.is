@@ -16,7 +16,8 @@ export function useWorkoutDetail(detailId: string | null, isDemo: boolean): Stat
   const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
-    if (!detailId) {
+    // Imported sessions keep only summaries, not second-by-second samples.
+    if (!detailId || detailId.startsWith("imp:")) {
       setState({ status: "unavailable" });
       return;
     }

@@ -187,7 +187,7 @@
       "colorTo": "Colour to",
       "save": "Save changes",
       "saving": "Saving…",
-      "saved": "Saved.",
+      "saved": "Profile saved.",
       "saveFailed": "Couldn’t save your settings. Try again.",
       "account": "Connection & data",
       "accountHint": "Disconnect signs you out. Deleting removes your session and everything polar.is stores about you.",
@@ -195,7 +195,29 @@
       "deleteConfirmButton": "Yes, delete my data",
       "cancel": "Cancel",
       "demoUnavailable": "Profile settings aren’t available in demo mode. Sign in to edit your profile.",
-      "signInRequired": "Sign in to edit your profile settings."
+      "signInRequired": "Sign in to edit your profile settings.",
+      "avatarOption": {
+        "initial": "Your initial",
+        "photo": "Your photo",
+        "run": "Running shoe",
+        "ride": "Bike",
+        "swim": "Waves",
+        "hike": "Mountain",
+        "strength": "Dumbbell",
+        "yoga": "Yoga",
+        "heart": "Heart",
+        "flame": "Flame",
+        "bolt": "Lightning",
+        "sun": "Sun",
+        "moon": "Moon",
+        "leaf": "Leaf",
+        "spark": "Sparkles"
+      },
+      "uploadPhoto": "Upload a photo",
+      "uploading": "Uploading…",
+      "uploadFailed": "Couldn’t upload that photo. Try a JPEG or PNG.",
+      "photoHint": "Cropped to a square and kept private.",
+      "photoUploaded": "Photo uploaded."
     },
     "nav": {
       "label": "Dashboard sections",
@@ -239,13 +261,9 @@
         "label": "Body",
         "description": "Weight and body details you log yourself."
       },
-      "insights": {
-        "label": "Insights",
-        "description": "Readiness, recovery debt, zones and training load."
-      },
       "trends": {
         "label": "Trends",
-        "description": "Compare one period against the one before it."
+        "description": "How you’re changing: this period against the one before, your normal, or last year."
       },
       "settings": {
         "label": "Settings",
@@ -274,6 +292,10 @@
       "relax": {
         "label": "Relaxation",
         "description": "Breathing, meditation and relaxation sessions, and what they do for your HRV."
+      },
+      "year": {
+        "label": "Year in sport",
+        "description": "Your year as a calendar, your totals, and a heatmap of every route."
       }
     },
     "lastNDays": "Last {count} days",
@@ -357,6 +379,17 @@
       },
       "recent": "Recent activities",
       "eyebrow": "{date} · Morning briefing"
+    },
+    "hrvBaseline": {
+      "title": "HRV vs. your normal",
+      "subHistory": "Shaded zone is ±10% of your normal ({normal} ms, the median of the last 28 nights)",
+      "subPeriod": "Shaded zone is ±10% of your average for this period ({normal} ms)",
+      "subNone": "No HRV readings in this period",
+      "hrv": "HRV",
+      "normal": "Your normal",
+      "upper": "Upper",
+      "lower": "Lower",
+      "aria": "Nightly HRV over the last {days} days against a normal zone of {low} to {high} ms"
     }
   },
   "auth": {
@@ -496,7 +529,8 @@
       "routeAriaColoured": "Map of the route, coloured by {by} from start to finish",
       "privacyNote": "First and last {m} m hidden for privacy",
       "routeHidden": "This route is too short to show once the first and last 300 m are hidden for privacy.",
-      "routeHiddenSub": "Hidden for privacy"
+      "routeHiddenSub": "Hidden for privacy",
+      "compare": "Compare"
     }
   },
   "dailyActivity": {
@@ -683,7 +717,8 @@
     "save": "Save goal",
     "remove": "Remove goal",
     "saved": "Goal saved.",
-    "saveFailed": "Couldn’t save your goal. Try again."
+    "saveFailed": "Couldn’t save your goal. Try again.",
+    "removed": "Weekly goal removed."
   },
   "hrv": {
     "eyebrow": "What moves your HRV",
@@ -796,7 +831,301 @@
       "keyLabel": "Key",
       "keyOnce": "Copy the key now: it’s only shown once. Replacing it stops the old one working.",
       "copy": "Copy {label}",
-      "error": "Couldn’t create a key. Try again."
+      "error": "Couldn’t create a key. Try again.",
+      "disconnected": "Health Connect disconnected.",
+      "disconnectFailed": "Couldn’t disconnect. Try again."
+    },
+    "removed": "Session removed.",
+    "removeFailed": "Couldn’t remove that session. Try again."
+  },
+  "form": {
+    "title": "Fitness, fatigue & form",
+    "sub": "From your training load: long-term fitness (42 days), short-term fatigue (7 days), and form, how fresh you are today",
+    "fitness": "Fitness",
+    "fatigue": "Fatigue",
+    "form": "Form",
+    "aria": "Fitness {fitness}, fatigue {fatigue}, form {form}",
+    "empty": "Needs a couple of weeks of sessions with training load.",
+    "zone": {
+      "fresh": "Fresh",
+      "neutral": "Balanced",
+      "productive": "Building fitness",
+      "overreaching": "Very tired",
+      "unknown": "Not enough history yet"
+    },
+    "zoneBody": {
+      "fresh": "You’re well rested. A good time for a hard session or a race; too long here and fitness starts to slip.",
+      "neutral": "Training and recovery are in balance.",
+      "productive": "Fatigue is above fitness, which is how fitness grows. Keep easy days easy.",
+      "overreaching": "Fatigue is well above fitness. A few easier days will help you absorb the work.",
+      "unknown": "Form needs about three weeks of training load to mean anything."
+    },
+    "how": "Fitness and fatigue are averages of Polar’s daily training load, over 42 and 7 days. Form is yesterday’s fitness minus fatigue."
+  },
+  "advice": {
+    "eyebrow": "Today’s suggestion",
+    "more": "How this is worked out →",
+    "advice": {
+      "hard": "Good day for a hard session",
+      "steady": "A steady, moderate day",
+      "easy": "Keep it easy today",
+      "rest": "Rest or very easy today"
+    },
+    "reason": {
+      "illness": "Signs your body may be fighting something",
+      "hrvLow": "HRV {pct}% below your normal",
+      "hrvHigh": "HRV {pct}% above your normal",
+      "hrvNormal": "HRV around your normal",
+      "formFresh": "You’re fresh",
+      "formTired": "Building fatigue",
+      "formVeryTired": "Very tired from recent training",
+      "formOk": "Training and recovery balanced"
+    },
+    "illness": {
+      "title": "Your body may be fighting something",
+      "body": "For the last two nights your resting heart rate has been {rhr} bpm above usual, with HRV {hrv}% lower and breathing {br} breaths/min faster than usual. Consider resting and keeping today light.",
+      "note": "This is a pattern in your data, not a diagnosis. If you feel unwell, look after yourself.",
+      "dismiss": "Hide for today"
     }
+  },
+  "year": {
+    "year": "Year",
+    "inSport": "{year} in sport",
+    "sessions": "Sessions",
+    "distance": "Distance",
+    "time": "Time",
+    "activeDays": "Active days",
+    "lifetime": "All time in polar.is: {sessions} sessions, {km} km, {hours} hours.",
+    "empty": "Your year appears once you have some activities.",
+    "bySport": "By sport",
+    "sportLine": "{sessions} sessions · {km} km · {hours} h",
+    "calendarTitle": "Every day of the year",
+    "calendarSub": "Each square is a day, brighter for more training load",
+    "calendarAria": "Training calendar for {year}",
+    "dayLabel": "{date}: {n, plural, one {# session} other {# sessions}}, {min} min",
+    "dayRest": "{date}: rest day",
+    "less": "Less",
+    "more": "More",
+    "heatTitle": "Your heatmap",
+    "heatSub": "Every route this year on one map; the brighter, the more often you’ve been there",
+    "heatLoading": "Loading your routes…",
+    "heatEmpty": "No routes yet this year. Sessions with GPS appear here once their detail has synced.",
+    "heatAria": "{n} routes from {year} drawn on a map",
+    "heatNote": "{n, plural, one {# route} other {# routes}}, without the first and last 300 m of each (privacy zones).",
+    "heatLink": "See all activities →"
+  },
+  "compare": {
+    "metaTitle": "Compare activities",
+    "back": "Back to activity",
+    "title": "Compare two sessions",
+    "this": "This session",
+    "other": "Other session",
+    "with": "Compare with",
+    "choose": "Choose a session…",
+    "sameRoute": "Same route",
+    "sameSport": "Other {sport} sessions",
+    "loading": "Loading both sessions",
+    "noDetail": "Detailed samples aren’t available for one of these sessions, so only the totals can be compared.",
+    "noDistance": "These sessions don’t have distance data to line up.",
+    "tableCaption": "Totals for both sessions and the difference",
+    "difference": "Difference",
+    "same": "Same",
+    "paceTitle": "Pace by distance",
+    "paceSub": "Minutes per km at each point, lined up by distance",
+    "speedTitle": "Speed by distance",
+    "speedSub": "km/h at each point, lined up by distance",
+    "paceAria": "Pace of both sessions by distance",
+    "hrTitle": "Heart rate by distance",
+    "hrSub": "Beats per minute at each point, lined up by distance",
+    "hrAria": "Heart rate of both sessions by distance"
+  },
+  "email": {
+    "title": "Weekly summary email",
+    "hint": "Every Sunday evening: your week’s training, HRV, sleep and relaxation, compared with the week before.",
+    "address": "Send to",
+    "verifyNote": "This address must be verified in Cloudflare Email Routing for hannahredmond.co.uk.",
+    "toggle": "Email me every Sunday",
+    "save": "Save",
+    "test": "Send me one now",
+    "on": "Saved. Your first email arrives on Sunday.",
+    "off": "Saved. Weekly emails are off.",
+    "invalid": "Enter a valid email address.",
+    "testSent": "Sent to {email}. Check your inbox (and spam).",
+    "testLocal": "Test emails only work on the deployed site.",
+    "testFailed": "Couldn’t send: {reason}"
+  },
+  "import": {
+    "title": "Import your Polar history",
+    "hint": "Polar’s API only shares about the last month. Your data export has everything, so records, fitness trends and HRV analysis can look back years.",
+    "step1": "Sign in at",
+    "step2": "Choose Download your data, then Download. Polar emails you when the ZIP is ready.",
+    "step3": "Choose that ZIP file here. It’s unpacked on this device; only compact summaries are uploaded.",
+    "newTab": "(opens in a new tab)",
+    "choose": "Choose ZIP file",
+    "reading": "Reading your export… {done} of {total} files",
+    "uploading": "Importing… {done} of {total}",
+    "foundTitle": "Here’s what’s in your export:",
+    "foundSessions": "{n, plural, one {# session} other {# sessions}}",
+    "range": "({from} to {to})",
+    "foundRoutes": "{n, plural, one {# with a route} other {# with routes}} (privacy zones applied)",
+    "foundNights": "{n, plural, one {# night} other {# nights}} of sleep or HRV",
+    "foundAlready": "{n, plural, one {# session is} other {# sessions are}} already here and will be skipped",
+    "foundUnknown": "{n, plural, one {# file} other {# files}} not recognised (e.g. {examples})",
+    "foundFailed": "{n, plural, one {# file} other {# files}} couldn’t be read",
+    "import": "Import",
+    "cancel": "Cancel",
+    "privacy": "Imported sessions keep totals, best efforts and a simplified route, not second-by-second samples.",
+    "done": "Imported {added, plural, one {# session} other {# sessions}} and {nights, plural, one {# night} other {# nights}}.",
+    "have": "{n, plural, one {# imported session} other {# imported sessions}} in polar.is.",
+    "remove": "Remove imported sessions ({n})",
+    "removeConfirm": "Remove all sessions imported from your Polar export? Nights already merged into your HRV history stay.",
+    "notZip": "That file isn’t a ZIP. Choose the file Polar emailed you.",
+    "readFailed": "Couldn’t read that ZIP. Try downloading it again.",
+    "uploadFailed": "The import stopped partway. Try again: sessions already imported won’t be duplicated.",
+    "foundSkipped": "{n, plural, one {# file} other {# files}} skipped that polar.is doesn’t use yet (daily steps, 24/7 heart rate, tests)",
+    "removed": "Imported sessions removed.",
+    "removeFailed": "Couldn’t remove the imported sessions. Try again."
+  },
+  "trends": {
+    "compareWith": "Compare with",
+    "compare": {
+      "previous": "Previous {n} days",
+      "normal": "Your normal (90 days)",
+      "lastYear": "Same time last year"
+    },
+    "compareShort": {
+      "previous": "vs previous {n} days",
+      "normal": "vs your normal",
+      "lastYear": "vs same time last year"
+    },
+    "compareTwo": "Compare two metrics",
+    "customise": "Customise",
+    "close": "Close",
+    "shape": "Your shape",
+    "savedViews": "Views",
+    "views": {
+      "allRound": "All-round",
+      "recovery": "Recovery",
+      "training": "Training"
+    },
+    "viewName": "Name this view",
+    "saveView": "Save current view",
+    "spokes": "Spokes",
+    "spokesCount": "{n} picked · 3 to 10 work best",
+    "noData": "no data yet",
+    "onRadar": "Also show on the radar",
+    "onRadarHint": "These days and your normal (the dashed ring) are always shown.",
+    "overlay": {
+      "showPrevious": "The period before",
+      "showLastYear": "Same time last year"
+    },
+    "groups": {
+      "sleep": "Sleep",
+      "recovery": "Recovery",
+      "activity": "Activity",
+      "training": "Training",
+      "mind": "Mind",
+      "body": "Body"
+    },
+    "metrics": {
+      "sleepH": "Sleep",
+      "sleepScore": "Sleep score",
+      "hrv": "HRV",
+      "rhr": "Resting HR",
+      "recharge": "Recharge",
+      "breathing": "Breathing rate",
+      "steps": "Steps",
+      "activeMin": "Active time",
+      "calories": "Active calories",
+      "load": "Training load",
+      "sessions": "Sessions",
+      "distance": "Distance",
+      "runningIndex": "Running Index",
+      "relax": "Relaxation",
+      "weight": "Weight"
+    },
+    "legend": {
+      "current": "These {n} days",
+      "previous": "The period before",
+      "lastYear": "Same time last year",
+      "normal": "Your normal (100%)"
+    },
+    "radarAria": "Radar of your metrics against your normal. Each spoke label is a button: pick two to compare them below.",
+    "pickSpoke": "{metric}: pick to compare",
+    "pickOneMore": "{metric} picked. Pick one more spoke to compare them below.",
+    "tip": "Tip: click any two spokes to compare them day by day, just below.",
+    "radarNote": "Each spoke is scaled to your own normal (the 90 days before this period), so the dashed ring is a typical stretch for you. Further out is better than usual: for resting HR and breathing that means lower, and for weight, closer to your target.",
+    "needThree": "Pick at least 3 spokes in Customise to draw the radar.",
+    "biggest": "Biggest changes",
+    "noChanges": "Not enough data in both periods to compare yet.",
+    "perWeek": "{unit} /wk",
+    "targetKg": "target {kg} kg",
+    "tone": {
+      "good": "Better:",
+      "bad": "Worse:",
+      "neutral": "About the same:"
+    },
+    "changesNote": "Averages of completed days; today isn’t counted until it’s over. Training and relaxation are per week.",
+    "exTitle": "Does one thing move another?",
+    "exSub": "Any two of your metrics, day by day. Click two spokes on the radar to fill these in.",
+    "exThis": "This",
+    "exAgainst": "Against",
+    "exOver": "Over",
+    "lastDays": "Last {n} days",
+    "exLag": "Compare with {y} the next day (best for training, steps or relaxation against how you slept or recovered)",
+    "nextDay": "next day",
+    "exEachDay": "Each day",
+    "exEachDaySub": "One dot per day. Dashed line: the overall pattern, when there is one.",
+    "exScatterAria": "{n} days of {x} against {y}",
+    "exWhat": "What it shows",
+    "exDays": "Days compared",
+    "exR": "Correlation (r)",
+    "strength": {
+      "strong": "A strong link for you",
+      "moderate": "A clear link for you",
+      "weak": "A weak link",
+      "none": "No clear link"
+    },
+    "exFound": "On days with more {x}, your {y} {when, select, next {the next day } other {}}tended to be {dir, select, higher {higher} other {lower}}: about {amount} {unit} {per}.",
+    "perUnit": "per {k} extra {unit}",
+    "exNone": "These two don’t move together in a consistent way in this stretch.",
+    "exTooFew": "Only {n} days have both, which is too few to say. Try a longer span.",
+    "exNote": "A pattern in your data, not proof that one causes the other.",
+    "exOverTime": "Over time",
+    "exOverTimeSub": "Each line is shown as % of its own average, so both fit on one scale.",
+    "exTimeAria": "{x} and {y} over the last {n} days",
+    "ai": {
+      "eyebrow": "AI summary",
+      "eyebrowDone": "These {n} days · written by AI from your numbers",
+      "prompt": "Want these {n} days in plain words?",
+      "promptBody": "AI reads only the numbers on this page and writes a short summary. It’s saved, so coming back to the same period won’t write it again.",
+      "button": "Summarise these {n} days",
+      "loading": "Reading your numbers…",
+      "written": "Written at {time}",
+      "rewrite": "Rewrite",
+      "note": "Written by AI from your numbers. Not medical advice.",
+      "askLabel": "Ask about these {n} days",
+      "askPlaceholder": "e.g. Why was my HRV lower?",
+      "thinking": "Thinking…",
+      "examples": {
+        "q1": "Am I overdoing it?",
+        "q2": "What might help my recovery?"
+      },
+      "reason": {
+        "no-binding": "AI summaries work on the deployed site, not in local development.",
+        "rate-limited": "The free AI allowance is used up for today. Try again tomorrow.",
+        "not-enough-data": "There isn’t enough data in this period to summarise yet.",
+        "error": "Couldn’t write a summary just now. Try again."
+      }
+    },
+    "viewSaved": "View “{name}” saved."
+  },
+  "toast": {
+    "dismiss": "Dismiss",
+    "bodySaved": "Body details saved.",
+    "weightLogged": "Weight logged: {kg} kg.",
+    "weightRemoved": "Weight entry removed.",
+    "saveFailed": "Couldn’t save. Try again.",
+    "removeFailed": "Couldn’t remove it. Try again."
   }
 }

@@ -1,6 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
+import { useDashboard } from "@/components/dashboard/dashboard-context";
+import { HrvBaselineCard } from "@/components/charts/hrv-baseline-card";
+import { shiftDay } from "@/lib/hrv-drivers";
 import { useTranslations } from "next-intl";
 import { StatCard } from "@/components/ui/stat-card";
 import { NoDataBanner } from "@/components/ui/no-data-banner";
@@ -40,6 +43,19 @@ export function RecoveryTab({ recharge, range, rangeEnd, isDemo }: RecoveryTabPr
   const avgBr = brList.length ? Math.round(brList.reduce((a, b) => a + b, 0) / brList.length) : null;
 
   const labels = days.map((d) => new Date(d).toLocaleDateString(undefined, { weekday: "short" }));
+  // Your normal: the median of the 28 nights before this period ends, from the saved
+  // night history; falls back to this period's own average when there's no history.
+  const { nightHistory } = useDashboard();
+  const normal = useMemo(() => {
+    const end = days[days.length - 1];
+    const prior = Object.entries(nightHistory)
+      .filter(([d, n]) => d <= end && d > shiftDay(end, -28) && n.hrv)
+      .map(([, n]) => n.hrv!)
+      .sort((a, b) => a - b);
+    if (prior.length >= 7) return { value: prior[Math.floor(prior.length / 2)], fromHistory: true };
+    const vals = hrvList.filter((v) => v > 0);
+    return vals.length ? { value: vals.reduce((a, b) => a + b, 0) / vals.length, fromHistory: false } : null;
+  }, [nightHistory, days, hrvList]);
   const hasData = isDemo || hrvList.some(Boolean) || rechargeList.some((r) => getRHR(r));
 
   return (
@@ -65,29 +81,7 @@ export function RecoveryTab({ recharge, range, rangeEnd, isDemo }: RecoveryTabPr
         <StatCard label={t("stats.avgBreathing")} value={avgBr != null ? avgBr : "—"} unit="br/min" color="#12B3A0" delta={weekOverWeekDelta(brList, false)} />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 mb-3.5">
-        <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-          <div className="mb-4">
-            <h2 className="font-display text-sm font-bold" style={{ color: "var(--text)" }}>HRV — daily trend</h2>
-            <div className="text-[11px] mt-0.5" style={{ color: "var(--text-muted)" }}>RMSSD across selected period</div>
-          </div>
-          <LineChart
-            labels={labels}
-            datasets={[
-              {
-                label: "HRV",
-                data: hrvList,
-                borderColor: "#12B3A0",
-                backgroundColor: "rgba(18,179,160,0.12)",
-                fill: true,
-                borderWidth: 2,
-                tension: 0.3,
-                pointRadius: 2,
-              },
-            ]}
-            height={220}
-            ariaLabel={`Heart rate variability over the last ${range} days, averaging ${avgHrv != null ? avgHrv : "no data"} milliseconds`}
-          />
-        </div>
+        <HrvBaselineCard labels={labels} hrv={hrvList} normal={normal} range={range} />
         <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
           <div className="mb-4">
             <h2 className="font-display text-sm font-bold" style={{ color: "var(--text)" }}>ANS Charge</h2>
