@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useMemo, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
+import { useToast } from "@/components/ui/toast";
 import { StatCard } from "@/components/ui/stat-card";
 import { LineChart } from "@/components/charts/line-chart";
 import { useWeightData } from "@/hooks/use-weight-data";
@@ -22,6 +24,8 @@ export function BodyTab({ isDemo }: BodyTabProps) {
   const [weightInput, setWeightInput] = useState("");
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const toast = useToast();
+  const tt = useTranslations("toast");
 
   // Height/target weight live on the profile (real accounts) or as local
   // in-memory state (demo mode, matching demoEntries' own pattern) rather
@@ -98,8 +102,9 @@ export function BodyTab({ isDemo }: BodyTabProps) {
       }
       setHeightInput("");
       setTargetInput("");
+      toast({ text: tt("bodySaved") });
     } catch {
-      setFormError("Failed to save — try again");
+      toast({ text: tt("saveFailed"), tone: "error" });
     } finally {
       setSavingBodyInfo(false);
     }
@@ -129,8 +134,9 @@ export function BodyTab({ isDemo }: BodyTabProps) {
         await addEntry(kg);
       }
       setWeightInput("");
+      toast({ text: tt("weightLogged", { kg }) });
     } catch {
-      setFormError("Failed to save — try again");
+      toast({ text: tt("saveFailed"), tone: "error" });
     } finally {
       setSaving(false);
     }
@@ -139,12 +145,14 @@ export function BodyTab({ isDemo }: BodyTabProps) {
   async function handleDelete(date: string) {
     if (isDemo) {
       setDemoEntries((prev) => prev.filter((p) => p.date !== date));
+      toast({ text: tt("weightRemoved"), tone: "info" });
       return;
     }
     try {
       await deleteEntry(date);
+      toast({ text: tt("weightRemoved"), tone: "info" });
     } catch {
-      /* ignore — entry stays in the list, user can retry */
+      toast({ text: tt("removeFailed"), tone: "error" });
     }
   }
 

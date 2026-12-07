@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { useToast } from "@/components/ui/toast";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useGoal } from "@/hooks/use-goal";
@@ -17,7 +18,7 @@ export function GoalForm() {
   const ids = useId();
   const [type, setType] = useState<GoalType>("distance");
   const [target, setTarget] = useState("30");
-  const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
+  const toast = useToast();
 
   useEffect(() => {
     if (goal) {
@@ -32,7 +33,8 @@ export function GoalForm() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!valid) return;
-    setStatus((await saveGoal({ type, target: value })) ? "saved" : "error");
+    const ok = await saveGoal({ type, target: value });
+    toast(ok ? { text: t("saved") } : { text: t("saveFailed"), tone: "error" });
   }
 
   return (
@@ -46,7 +48,7 @@ export function GoalForm() {
             <div className="segmented flex-wrap">
               {(["distance", "time", "sessions"] as GoalType[]).map((g) => (
                 <label key={g} className={`pill min-h-[36px] px-4 rounded-full text-[13px] cursor-pointer inline-flex items-center ${type === g ? "pill-active" : ""}`}>
-                  <input type="radio" name={`${ids}-type`} value={g} checked={type === g} onChange={() => { setType(g); setStatus("idle"); }} className="sr-only" />
+                  <input type="radio" name={`${ids}-type`} value={g} checked={type === g} onChange={() => setType(g)} className="sr-only" />
                   {t(`types.${g}`)}
                 </label>
               ))}
@@ -64,7 +66,7 @@ export function GoalForm() {
               max={MAX[type]}
               step={type === "sessions" ? 1 : 0.5}
               value={target}
-              onChange={(e) => { setTarget(e.target.value); setStatus("idle"); }}
+              onChange={(e) => setTarget(e.target.value)}
               aria-invalid={!valid}
               aria-describedby={!valid ? `${ids}-err` : undefined}
               className="w-32 rounded-lg px-3 py-2 text-sm"
@@ -72,15 +74,12 @@ export function GoalForm() {
             />
             {!valid && <p id={`${ids}-err`} className="text-[12px] mt-1.5" style={{ color: "var(--error-text)" }}>{t("invalid", { max: MAX[type] })}</p>}
           </div>
-          <div aria-live="polite" className="text-[13px]" style={{ color: status === "error" ? "var(--error-text)" : "var(--good-text)" }}>
-            {status === "saved" ? t("saved") : status === "error" ? t("saveFailed") : ""}
-          </div>
           <div className="flex gap-3 flex-wrap">
             <button type="submit" disabled={!valid} className="press bg-mint text-dark text-sm font-bold px-5 min-h-[44px] rounded-full cursor-pointer" style={{ opacity: valid ? 1 : 0.5 }}>
               {t("save")}
             </button>
             {goal && (
-              <button type="button" onClick={async () => { await saveGoal(null); setStatus("idle"); }} className="press text-sm px-5 min-h-[44px] rounded-full cursor-pointer" style={{ color: "var(--text-dim)", border: "1px solid var(--border)", background: "transparent" }}>
+              <button type="button" onClick={async () => { const ok = await saveGoal(null); toast(ok ? { text: t("removed") } : { text: t("saveFailed"), tone: "error" }); }} className="press text-sm px-5 min-h-[44px] rounded-full cursor-pointer" style={{ color: "var(--text-dim)", border: "1px solid var(--border)", background: "transparent" }}>
                 {t("remove")}
               </button>
             )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useToast } from "@/components/ui/toast";
 import { useFormatter, useTranslations } from "next-intl";
 import { Brain, Leaf, PersonStanding, Plus, Trash2, Wind, type LucideIcon } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
@@ -33,7 +34,7 @@ export function RelaxPage() {
   const format = useFormatter();
   const { mindful, nightHistory, workouts } = useDashboard();
   const { sessions } = mindful;
-  const [status, setStatus] = useState<{ text: string; undoId?: string } | null>(null);
+  const toast = useToast();
   const [custom, setCustom] = useState(false);
 
   // Minutes per local day.
@@ -68,7 +69,17 @@ export function RelaxPage() {
 
   async function quickLog(type: MindfulType, minutes: number, start = localNow()) {
     const added = await mindful.add(type, minutes, start);
-    setStatus(added ? { text: t("logged", { type: t(`types.${type}`), minutes }), undoId: added.id } : { text: t("logFailed") });
+    if (!added) return toast({ text: t("logFailed"), tone: "error" });
+    toast({
+      text: t("logged", { type: t(`types.${type}`), minutes }),
+      action: {
+        label: t("undo"),
+        onClick: async () => {
+          const ok = await mindful.remove(added.id);
+          toast(ok ? { text: t("undone"), tone: "info" } : { text: t("removeFailed"), tone: "error" });
+        },
+      },
+    });
   }
 
   const delta = week.mins - prevWeek.mins;
@@ -117,22 +128,6 @@ export function RelaxPage() {
                 {t("custom")}
               </button>
             </div>
-            <p role="status" aria-live="polite" className="mt-3 min-h-[22px] text-[14px] flex items-center gap-3" style={{ color: "rgba(255,255,255,0.85)" }}>
-              {status?.text}
-              {status?.undoId && (
-                <button
-                  type="button"
-                  className="underline font-semibold cursor-pointer"
-                  style={{ color: VOLT }}
-                  onClick={async () => {
-                    await mindful.remove(status.undoId!);
-                    setStatus({ text: t("undone") });
-                  }}
-                >
-                  {t("undo")}
-                </button>
-              )}
-            </p>
           </div>
         </div>
       </section>
@@ -168,7 +163,14 @@ export function RelaxPage() {
         </section>
       </div>
 
-      <RecentSessions sessions={sessions.slice(0, 12)} onRemove={mindful.remove} />
+      <RecentSessions
+        sessions={sessions.slice(0, 12)}
+        onRemove={async (id) => {
+          const ok = await mindful.remove(id);
+          toast(ok ? { text: t("removed") } : { text: t("removeFailed"), tone: "error" });
+          return ok;
+        }}
+      />
 
       <HealthConnectCard />
     </div>

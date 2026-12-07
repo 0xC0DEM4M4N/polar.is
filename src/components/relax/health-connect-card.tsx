@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useToast } from "@/components/ui/toast";
 import { useFormatter, useTranslations } from "next-intl";
 import { Check, Copy, ExternalLink, Smartphone } from "lucide-react";
 import { useDashboard } from "@/components/dashboard/dashboard-context";
@@ -16,25 +17,25 @@ export function HealthConnectCard() {
   const { connection } = mindful;
   const [creds, setCreds] = useState<{ key: string; url: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
+  const toast = useToast();
 
   async function createKey() {
     setBusy(true);
-    setError(false);
     try {
       const r = await fetch("/api/mindful/key", { method: "POST" });
       if (!r.ok) throw new Error();
       setCreds((await r.json()) as { key: string; url: string });
       await mindful.refresh();
     } catch {
-      setError(true);
+      toast({ text: t("error"), tone: "error" });
     } finally {
       setBusy(false);
     }
   }
   async function revoke() {
     setBusy(true);
-    await fetch("/api/mindful/key", { method: "DELETE" });
+    const r = await fetch("/api/mindful/key", { method: "DELETE" }).catch(() => null);
+    toast(r?.ok ? { text: t("disconnected") } : { text: t("disconnectFailed"), tone: "error" });
     setCreds(null);
     await mindful.refresh();
     setBusy(false);
@@ -95,7 +96,6 @@ export function HealthConnectCard() {
                 {t("disconnect")}
               </button>
             )}
-            {error && <span role="alert" className="text-[13px]" style={{ color: "var(--bad-text)" }}>{t("error")}</span>}
           </div>
         )}
       </div>
